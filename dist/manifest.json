@@ -1,20 +1,20 @@
 {
   "baseline_exists": true,
-  "built_at": "2026-12-28T11:05:32.425372+00:00",
+  "built_at": "2026-12-28T11:41:38.455237+00:00",
   "files": {
     "Clash_Unified.yaml": "c95e10061ba79f6a026071cd2c3331d23e6fd02eab65844067ada44939421739",
     "QX_Universal.list": "aa3befcd001a0dbece7af31a8ed521ac3bbe573c7a31d6f984618cb9d77dff3e",
     "Rule_Report.md": "570d99a76d7097514c314d512fc90e080b36fa79dc82bb0bb01492e08298f58b",
     "rankings.json": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
-    "rule_baseline.json": "7b5152acf4b1a9e2d30f33b587ab62e6c5381ada60de0fbc6540688cd8962f64",
+    "rule_baseline.json": "07c2c3f07e1ee72f7c0db46d9cc0d12a5bc09505cfffae7f904a6bc83a797d38",
     "rule_decisions.jsonl": "bcab215e9920d47d47346bc173139c93b8a4314f42b53aa1ccf5ec09d778c126"
   },
   "identity": {
     "dependency_identity": "5ebf270993b4ce173f0d0ef429d51cdc732951cc438f697f1428f5e6cb60e6e1",
     "policy_hash": "57adcae744a78aa1c30d2eee981ba118d70fd124eca452a98be6636935dc642b",
     "policy_version": 13,
-    "processor_hash": "7a947da91a34d999f515d0d3871860c01c89cd265421cc6b4fd09e3102494629",
-    "processor_version": 11,
+    "processor_hash": "98f7b4fb8914644180903929dbd497d663eb6bff342b26c4aaf986b42d4d735b",
+    "processor_version": 12,
     "ranking_hash": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
     "source_canonical_hashes": {
       "BlockDNS": "1b8ab6e4d4fa867761d5ebdf793bb21659c2ef3c25c6b46d1f4edb0c31dd7373",
