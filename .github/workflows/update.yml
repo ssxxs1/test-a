@@ -105,7 +105,7 @@ jobs:
           def signature(folder):
               manifest = json.loads((Path(folder) / "manifest.json").read_text())
               identity = manifest["identity"]
-              return ([manifest["files"][f] for f in ("Clash_Unified.yaml", "QX_Universal.list", "QX_Compact.list")],
+              return ({f: h for f, h in manifest["files"].items() if f.endswith((".yaml", ".list"))},
                       {k: v for k, v in identity.items() if k not in ("source_raw_hashes", "source_canonical_hashes")},
                       identity["source_canonical_hashes"].get("BlockDNS"))
           print("has_changes=" + str(signature("dist") != signature("candidate-dist")).lower())
@@ -114,7 +114,11 @@ jobs:
         id: production
         if: steps.diff_check.outputs.has_changes == 'true'
         run: |
-          cp candidate-dist/* dist/
+          python - <<'PYCODE'
+          from pathlib import Path
+          from scripts.rules.storage import publish
+          publish(Path("candidate-dist"), Path("dist"))
+          PYCODE
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add dist/
@@ -138,7 +142,6 @@ jobs:
           files: |
             dist/Clash_Unified.yaml
             dist/QX_Universal.list
-            dist/QX_Compact.list
             dist/manifest.json
           generate_release_notes: true
         env:

@@ -13,7 +13,7 @@ Python 3.10，依赖按 `requirements.txt` 安装。入口为 `scripts/process_r
 
 - `preview-dist/` 保存本地候选，`dist/` 保存已发布版本。评估指定版本前核对其 manifest 与文件哈希，避免重建覆盖待评估样本。
 - Clash 和 Quantumult X 只筛选一次。逻辑规则目标 1,800 条，软上限 2,200 条，硬上限 2,500 条。不为凑数扩域或补长尾。
-- `Clash_Unified.yaml` 与 `QX_Universal.list` 规范化后应相等。`QX_Compact.list` 仅作兼容副本，必须与 Universal 字节一致。
+- `Clash_Unified.yaml` 与 `QX_Universal.list` 规范化后应相等。QX 仅生成 Universal 一份订阅。
 - 同目录输出 `rankings.json`、`Rule_Report.md`、`rule_decisions.jsonl`、`rule_baseline.json` 和 `manifest.json`。通过源码或策略修复问题，不手改生成物。
 
 ## 来源与选择
@@ -51,4 +51,4 @@ python3.10 -B scripts/evaluate.py tests/domains.csv --strict
 
 - `.github/workflows/ci.yml` 执行离线测试。`radar.yml` 每周一 UTC 02:00 只读巡检，180 天为过期告警阈值。发布排名快照后对已发布订阅执行公开列表对照，结果仅用于巡检。
 - `.github/workflows/update.yml` 每月首日 UTC 00:00 自动构建并检查基线。月度任务与手动预览刷新榜单。手动留空生成预览，审阅后填写预览运行编号即批准发布，异常放行另填不含敏感信息的原因。
-- 修改处理器、策略或来源配置时递增对应版本。版本、依赖或本地 DNS 内容变化需要审核新基线。审批复用预览榜单，核对完整输入身份、榜单和三份订阅的哈希。不得绕过防护或直接覆盖基线。
+- 修改处理器、策略或来源配置时递增对应版本。版本、依赖或本地 DNS 内容变化需要审核新基线。审批复用预览榜单，核对完整输入身份、榜单和两份订阅的哈希。不得绕过防护或直接覆盖基线。

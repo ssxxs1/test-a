@@ -20,7 +20,7 @@ from rules.rankings import load_snapshot, download_snapshot, rank_map, snapshot_
 from rules.reporting import write_outputs
 from rules.storage import StorageError, load_baseline, publish
 
-PROCESSOR_VERSION = 11
+PROCESSOR_VERSION = 12
 
 
 def repo_root() -> Path:
@@ -125,7 +125,7 @@ def main(argv: list[str] | None = None) -> int:
             warnings = []
             if args.preview_manifest:
                 reviewed = json.loads(args.preview_manifest.read_text(encoding="utf-8"))["files"]
-                for name in ("Clash_Unified.yaml", "QX_Universal.list", "QX_Compact.list", "rankings.json"):
+                for name in ("Clash_Unified.yaml", "QX_Universal.list", "rankings.json"):
                     if file_sha256(staging / name) != reviewed.get(name):
                         raise GuardError(f"{name} differs from reviewed preview")
             if args.publish_candidate or not args.preview_only:

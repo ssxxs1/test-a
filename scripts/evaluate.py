@@ -94,7 +94,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.strict:
         clash, qx = (read_rules(args.directory / f) for f in FILES)
-        if clash != qx or (args.directory / FILES[1]).read_bytes() != (args.directory / "QX_Compact.list").read_bytes():
+        if clash != qx:
             raise SystemExit("Provider mismatch")
         dns = read_rules(Path(__file__).with_name("BlockDNS.list"))
         if any(not values <= clash[kind] for kind, values in dns.items()):

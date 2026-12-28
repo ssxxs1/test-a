@@ -159,8 +159,9 @@ class Release(unittest.TestCase):
             self.assertEqual(cli.main(["--preview-only"]), 0)
             data = json.loads((self.stage / "rule_baseline.json").read_text())
             self.assertIn("example.co.uk", data["root_suffixes"])
-            self.assertEqual((self.stage / "QX_Universal.list").read_bytes(),
-                             (self.stage / "QX_Compact.list").read_bytes())
+            self.assertEqual({f.name for f in self.stage.glob("*.list")}, {"QX_Universal.list"})
+            manifest_files = json.loads((self.stage / "manifest.json").read_text())["files"]
+            self.assertEqual({f for f in manifest_files if f.endswith((".yaml", ".list"))}, set(FILES))
             self.assertEqual(set(data["outputs"]), {"clash_full", "qx_universal"})
             manifest = self.stage / "manifest.json"
             args = ["--preview-only", "--publish-candidate", "--preview-manifest", str(manifest)]
@@ -171,6 +172,16 @@ class Release(unittest.TestCase):
             self.assertEqual(cli.main(args), 1)
             stats = evaluate(self.stage, io.StringIO("domain,expected,count,mosdns\nads.qq.com,block,2,0\nwww.qq.com,allow,1,0\n"))
             self.assertTrue(all(s["additional"] == 2 and s["false_positives"] == 0 for s in stats.values()))
+
+    def test_retired_subscription_is_removed_on_directory_swap(self):
+        target = self.root / "dist"
+        for directory, names in ((target, [*FILES, "legacy.list"]), (self.stage, list(FILES))):
+            directory.mkdir()
+            for name in names:
+                (directory / name).write_text("fixture")
+            (directory / "manifest.json").write_text(json.dumps({"managed_files": [*names, "manifest.json"]}))
+        publish(self.stage, target)
+        self.assertEqual({p.name for p in target.iterdir()}, {*FILES, "manifest.json"})
 
     def test_restore(self):
         target = self.root / "dist"

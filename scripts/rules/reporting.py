@@ -50,11 +50,9 @@ def write_outputs(directory: Path, profiles: dict[str, list[Rule]], results: lis
     if profiles["clash_full"] != profiles["qx_universal"]:
         raise ValueError("Provider selection differs")
     snapshot = policy["ranking_snapshot"]
-    qx = qx_text("QX_Universal", profiles["qx_universal"], policy_name)
     files = {
         "rankings.json": encode(snapshot),
-        "QX_Universal.list": qx,
-        "QX_Compact.list": qx,  # Legacy subscription path, byte-for-byte alias.
+        "QX_Universal.list": qx_text("QX_Universal", profiles["qx_universal"], policy_name),
         "Clash_Unified.yaml": clash_text("Clash_Unified", profiles["clash_full"]),
     }
     record_lines = []
