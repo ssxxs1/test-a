@@ -1,32 +1,38 @@
 {
   "baseline_exists": true,
-  "built_at": "2026-11-14T09:04:45.755354+00:00",
+  "built_at": "2026-12-28T11:05:32.425372+00:00",
   "files": {
-    "Clash_Unified.yaml": "50f64a2c8480c45c739a472836f889aa1cb6ab65dfef2466dd462e602f0ef844",
-    "QX_Compact.list": "7e2c4a54168022e800dc2e48134e9af2fbb7337ed9af7728820fd943207efa33",
-    "QX_Universal.list": "8ff0080ba060d53d9cee54c21addd0c6da6241d84ea5841cd7daade0f99ef6b2",
-    "Rule_Report.md": "e4e2b656c241228c74bf1be5aa6c856a90aa1dba63056cdd560ae53b9ce7fbfd",
-    "rule_baseline.json": "d5ed7495f12cec92bef377da59cdcae6e539ea13214c9d6694641fc011acad5d",
-    "rule_decisions.jsonl": "003e830dc0d080fd1289aa0580365eeef377fb01b58a22114703d61b1e49f592"
+    "Clash_Unified.yaml": "c95e10061ba79f6a026071cd2c3331d23e6fd02eab65844067ada44939421739",
+    "QX_Compact.list": "aa3befcd001a0dbece7af31a8ed521ac3bbe573c7a31d6f984618cb9d77dff3e",
+    "QX_Universal.list": "aa3befcd001a0dbece7af31a8ed521ac3bbe573c7a31d6f984618cb9d77dff3e",
+    "Rule_Report.md": "570d99a76d7097514c314d512fc90e080b36fa79dc82bb0bb01492e08298f58b",
+    "rankings.json": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
+    "rule_baseline.json": "7b5152acf4b1a9e2d30f33b587ab62e6c5381ada60de0fbc6540688cd8962f64",
+    "rule_decisions.jsonl": "bcab215e9920d47d47346bc173139c93b8a4314f42b53aa1ccf5ec09d778c126"
   },
   "identity": {
     "dependency_identity": "5ebf270993b4ce173f0d0ef429d51cdc732951cc438f697f1428f5e6cb60e6e1",
-    "policy_hash": "3b73bd1f760b2b99da952f1fc33b2a02f45090df5c4c604f4387368e6f82d6b9",
-    "policy_version": 8,
-    "processor_hash": "c47bc15e88382f7d3b645bd422550a54ca671efbdfa180ea4583cfa83aefa4ee",
-    "processor_version": 6,
+    "policy_hash": "57adcae744a78aa1c30d2eee981ba118d70fd124eca452a98be6636935dc642b",
+    "policy_version": 13,
+    "processor_hash": "7a947da91a34d999f515d0d3871860c01c89cd265421cc6b4fd09e3102494629",
+    "processor_version": 11,
+    "ranking_hash": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
     "source_canonical_hashes": {
       "BlockDNS": "1b8ab6e4d4fa867761d5ebdf793bb21659c2ef3c25c6b46d1f4edb0c31dd7373",
       "adlite": "6331dfe05ef2b38a014872038a62fe5ac265ea46f7e1436f3956965f5c6db66e",
+      "anti_ad": "c687d57c468d96a684a5c4600c60cdac25685e64141a243f630e6a21630eb532",
+      "meta_ads": "19f43474ff9794257b1c34f888ad661017ffc7a04d85fa7144cdd11a4274953b",
       "privacy": "f8d1fd3c8007cfa4e31a06ae01d2cb407d463f2aba85e10de173dcb7f86009c5"
     },
     "source_raw_hashes": {
-      "BlockDNS": "1f22f942384e2f71ead423d3fbd02703734c17f93762975d74556ebcade89b86",
+      "BlockDNS": "8bd626c0485f52275b32f09bffa944e6702308df978c4d4f740c6e60acbdce79",
       "adlite": "566865dfe8f72c1145567c05d0a72ab8111443f4cddc9a8d636e7cfa756b8e10",
+      "anti_ad": "c764cb0984894d531165bc108599c705de2df9957a169c0127671ac03d88e3bf",
+      "meta_ads": "0dc2d051f030295cb2fcd6c4b7f62285285b82888d103e8cbd9a3caa0cd1b93b",
       "privacy": "2791fc2b3c4cf242caaa3e27f0393ea908aa82baa0b54b62c0ed2f4ec2d68198"
     },
-    "sources_hash": "876dd245cd6d92b09a874333725a2da28a6f0b35b3b628571039762903d584f7",
-    "sources_version": 2
+    "sources_hash": "6c4dde5cc1b0d32d3c45e838d647e6e88ec19b2fbd56627cd44647eea0f09ca1",
+    "sources_version": 5
   },
   "managed_files": [
     "Clash_Unified.yaml",
@@ -34,6 +40,7 @@
     "QX_Universal.list",
     "Rule_Report.md",
     "manifest.json",
+    "rankings.json",
     "rule_baseline.json",
     "rule_decisions.jsonl"
   ]
