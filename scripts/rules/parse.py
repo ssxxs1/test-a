@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import Counter
 
 from .models import Rule, SourceRecord, SourceResult
@@ -26,6 +27,12 @@ def _event(record: SourceRecord) -> str:
 def parse_source(source, content: bytes, policy: dict) -> SourceResult:
     text = content.decode("utf-8", errors="replace")
     raw_hash = hashlib.sha256(content).hexdigest()
+    if source.format == "mihomo-domain" and not text.lstrip().startswith("payload:"):
+        raise ValueError(f"{source.source_id}: expected domain payload")
+    if source.format == "domains":
+        declared = re.search(r"^#TOTAL_LINES=(\d+)\s*$", text, re.M)
+        if not declared or int(declared[1]) != sum(1 for x in text.splitlines() if x.strip() and not x.startswith("#")):
+            raise ValueError(f"{source.source_id}: missing or inconsistent domain count")
     candidates = 0
     records: list[SourceRecord] = []
     reject_counts: Counter[str] = Counter()
@@ -34,6 +41,22 @@ def parse_source(source, content: bytes, policy: dict) -> SourceResult:
         line = original.strip()
         if not line or line.startswith(COMMENT_PREFIXES):
             continue
+        if source.format == "domains":
+            if "," in line or line.startswith("."):
+                raise ValueError(f"Invalid domain at line {line_number}")
+            line = "HOST," + line
+        if source.local_file:
+            fields = line.split(",")
+            if len(fields) != 2 or fields[0] not in ("DOMAIN", "DOMAIN-SUFFIX", "IP-CIDR", "IP-CIDR6"):
+                raise ValueError(f"{source.source_id}: invalid local rule at line {line_number}")
+        if source.format == "mihomo-domain":
+            if line == "payload:":
+                continue
+            match = re.fullmatch(r"-\s+(\+\.)?([a-zA-Z0-9][a-zA-Z0-9.-]*)", line)
+            if not match:
+                raise ValueError(f"{source.source_id}: unsupported domain syntax at line {line_number}")
+            kind = "HOST-SUFFIX" if match[1] else "HOST"
+            line = f"{kind},{match[2]}"
         candidates += 1
         parts = [part.strip() for part in line.split(",")]
         if len(parts) < 2:
@@ -109,6 +132,7 @@ def records_json(records: list[SourceRecord]) -> list[str]:
             "status": r.status, "reason": r.reason, "removed_modifiers": r.removed_modifiers,
             "source_duplicate_count": r.duplicate_count, "psl_status": r.psl_status,
             "registrable_domain": r.registrable_domain, "consensus_sources": r.consensus_sources,
+            "score": r.score, "rank": r.rank,
             "decisions": r.decisions, "covered_by": r.covered_by,
         }, ensure_ascii=False, sort_keys=True))
     return rows

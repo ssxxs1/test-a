@@ -5,28 +5,12 @@ on:
     - cron: "0 0 1 * *"
   workflow_dispatch:
     inputs:
-      force_update:
-        description: Force a rebuild even when all inputs are unchanged
-        type: boolean
-        default: false
-      preview_only:
-        description: Generate a review artifact without publishing
-        type: boolean
-        default: true
-      initialize_baseline:
-        description: Approve a reviewed candidate as a new baseline
-        type: boolean
-        default: false
-      approve_anomalous_publish:
-        description: Explicitly approve release-guard warnings
-        type: boolean
-        default: false
-      approval_reason:
-        description: Required when approving guard warnings
+      preview_run_id:
+        description: "留空生成预览。填入已审阅的预览编号即批准发布（含必要的基线更新）"
         type: string
         required: false
-      preview_run_id:
-        description: Reviewed Preview run ID required for initialization or approval
+      approval_reason:
+        description: "仅用于批准异常波动，勿填写个人信息"
         type: string
         required: false
 
@@ -39,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     outputs:
       should_publish: ${{ steps.candidate.outputs.should_publish }}
-      has_candidate: ${{ steps.candidate.outputs.has_candidate }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -51,54 +35,50 @@ jobs:
         run: python -m pip install -r requirements.txt
       - name: Run offline tests
         run: python -m unittest discover -s tests -v
-      - name: Validate dispatch mode
-        id: mode
+      - name: Validate review
         env:
-          EVENT: ${{ github.event_name }}
-          PREVIEW: ${{ inputs.preview_only }}
-          INITIALIZE: ${{ inputs.initialize_baseline }}
-          APPROVE: ${{ inputs.approve_anomalous_publish }}
+          REVIEW: ${{ inputs.preview_run_id }}
           REASON: ${{ inputs.approval_reason }}
-          PREVIEW_RUN: ${{ inputs.preview_run_id }}
         run: |
-          if [ "$EVENT" = "schedule" ] || [ "$PREVIEW" = "false" ]; then
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
-          elif [ "$INITIALIZE" = "true" ] || [ "$APPROVE" = "true" ]; then
-            test -n "$PREVIEW_RUN"
-            if [ "$APPROVE" = "true" ]; then test -n "$REASON"; fi
-            echo "should_publish=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "should_publish=false" >> "$GITHUB_OUTPUT"
+          if [[ -n "$REVIEW" ]]; then
+            [[ "$REVIEW" =~ ^[1-9][0-9]*$ ]]
+          elif [[ -n "$REASON" ]]; then
+            echo "Approval requires a preview run ID" >&2
+            exit 1
           fi
-      - name: Download reviewed preview manifest
-        if: steps.mode.outputs.should_publish == 'true' && github.event_name == 'workflow_dispatch' && inputs.preview_run_id != ''
+      - name: Download reviewed preview
+        if: inputs.preview_run_id != ''
         uses: actions/download-artifact@v4
         with:
           name: rules-preview-${{ inputs.preview_run_id }}
           path: reviewed-preview
           run-id: ${{ inputs.preview_run_id }}
           github-token: ${{ github.token }}
-      - name: Build candidate
+      - name: Build and verify
         id: candidate
         env:
-          FORCE: ${{ inputs.force_update }}
-          INITIALIZE: ${{ inputs.initialize_baseline }}
-          APPROVE: ${{ inputs.approve_anomalous_publish }}
+          REVIEW: ${{ inputs.preview_run_id }}
           REASON: ${{ inputs.approval_reason }}
-          EVENT: ${{ github.event_name }}
         run: |
           args=(--preview-only)
-          if [ "$FORCE" = "true" ]; then args+=(--force); fi
-          if [ "$EVENT" = "workflow_dispatch" ] && [ -d reviewed-preview ]; then args+=(--preview-manifest reviewed-preview/manifest.json); fi
-          if [ "${{ steps.mode.outputs.should_publish }}" = "true" ]; then args+=(--publish-candidate); fi
-          if [ "$INITIALIZE" = "true" ]; then args+=(--initialize-baseline); fi
-          if [ "$APPROVE" = "true" ]; then args+=(--approve-anomalous-publish --approval-reason "$REASON"); fi
+          if [[ -z "$REVIEW" ]]; then args+=(--refresh-rankings); fi
+          if [[ "$GITHUB_EVENT_NAME" == schedule || -n "$REVIEW" ]]; then
+            args+=(--publish-candidate)
+            echo "should_publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          if [[ -n "$REVIEW" ]]; then
+            args+=(--preview-manifest reviewed-preview/manifest.json)
+            if [[ -n "$REASON" ]]; then
+              args+=(--approve-anomalous-publish --approval-reason "$REASON")
+            fi
+          fi
           python scripts/process_rules.py "${args[@]}"
-          echo "should_publish=${{ steps.mode.outputs.should_publish }}" >> "$GITHUB_OUTPUT"
-          echo "has_candidate=$(test -d preview-dist && echo true || echo false)" >> "$GITHUB_OUTPUT"
-      - name: Upload candidate
-        if: steps.candidate.outputs.has_candidate == 'true'
-        uses: actions/upload-artifact@v4
+          python scripts/evaluate.py tests/domains.csv --strict
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && -z "$REVIEW" ]]; then
+            echo "## 预览编号 $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          cat preview-dist/Rule_Report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
         with:
           name: rules-preview-${{ github.run_id }}
           path: preview-dist/
@@ -106,7 +86,7 @@ jobs:
 
   publish:
     needs: build
-    if: needs.build.outputs.should_publish == 'true' && needs.build.outputs.has_candidate == 'true'
+    if: needs.build.outputs.should_publish == 'true' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -116,37 +96,32 @@ jobs:
         with:
           name: rules-preview-${{ github.run_id }}
           path: candidate-dist
-      - name: Check for rule changes (Anti-spurious release)
+      - name: Skip unchanged builds
         id: diff_check
-        env:
-          FORCE: ${{ inputs.force_update }}
-          INITIALIZE: ${{ inputs.initialize_baseline }}
         run: |
-          if [ "$FORCE" = "true" ] || [ "$INITIALIZE" = "true" ]; then
-            echo "has_changes=true" >> "$GITHUB_OUTPUT"
-            echo "Force/initialize mode: proceeding with release."
-            exit 0
-          fi
-          CHANGES=false
-          for file in Clash_Unified.yaml QX_Universal.list QX_Compact.list; do
-            if [ ! -f "dist/$file" ] || ! cmp -s "dist/$file" "candidate-dist/$file"; then
-              echo "Detected changes in $file"
-              CHANGES=true
-            fi
-          done
-          echo "has_changes=$CHANGES" >> "$GITHUB_OUTPUT"
-          if [ "$CHANGES" = "false" ]; then
-            echo "No rule changes detected across Clash_Unified.yaml, QX_Universal.list, and QX_Compact.list. Skipping publish and release."
-          fi
+          python - <<'PYCODE' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          def signature(folder):
+              manifest = json.loads((Path(folder) / "manifest.json").read_text())
+              identity = manifest["identity"]
+              return ([manifest["files"][f] for f in ("Clash_Unified.yaml", "QX_Universal.list", "QX_Compact.list")],
+                      {k: v for k, v in identity.items() if k not in ("source_raw_hashes", "source_canonical_hashes")},
+                      identity["source_canonical_hashes"].get("BlockDNS"))
+          print("has_changes=" + str(signature("dist") != signature("candidate-dist")).lower())
+          PYCODE
       - name: Publish managed production artifacts
+        id: production
         if: steps.diff_check.outputs.has_changes == 'true'
         run: |
-          rm -rf dist
-          mv candidate-dist dist
+          cp candidate-dist/* dist/
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
           git config --local user.name "github-actions[bot]"
           git add dist/
-          git diff --staged --quiet || (git commit -m "Production rules update $(date -u +%F)" && git push origin main)
+          git diff --cached --check
+          git commit -m "Production rules update $(date -u +%F)"
+          git push origin HEAD:main
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - name: Set version
         if: steps.diff_check.outputs.has_changes == 'true'
         id: ver
@@ -157,6 +132,7 @@ jobs:
         with:
           tag_name: ${{ steps.ver.outputs.tag }}
           name: ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ steps.production.outputs.commit }}
           draft: false
           prerelease: false
           files: |

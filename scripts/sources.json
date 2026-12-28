@@ -1,5 +1,5 @@
 {
-  "sources_version": 2,
+  "sources_version": 5,
   "sources": [
     {
       "id": "privacy",
@@ -7,9 +7,14 @@
       "role": "tracking",
       "tier": "trusted",
       "participates_in_consensus": true,
-      "allowed_hosts": ["raw.githubusercontent.com", "cdn.jsdelivr.net"],
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "cdn.jsdelivr.net"
+      ],
       "max_bytes": 12000000,
-      "max_rules": 100000
+      "max_rules": 100000,
+      "frozen_sha256": "2791fc2b3c4cf242caaa3e27f0393ea908aa82baa0b54b62c0ed2f4ec2d68198",
+      "consensus_group": "blackmatrix7"
     },
     {
       "id": "adlite",
@@ -17,19 +22,51 @@
       "role": "advertising",
       "tier": "trusted",
       "participates_in_consensus": true,
-      "allowed_hosts": ["raw.githubusercontent.com", "cdn.jsdelivr.net"],
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "cdn.jsdelivr.net"
+      ],
       "max_bytes": 12000000,
-      "max_rules": 100000
+      "max_rules": 100000,
+      "frozen_sha256": "566865dfe8f72c1145567c05d0a72ab8111443f4cddc9a8d636e7cfa756b8e10",
+      "consensus_group": "blackmatrix7"
     },
     {
       "id": "BlockDNS",
-      "url": "https://github.com/VirgilClyne/GetSomeFries/raw/main/ruleset/HTTPDNS.Block.list",
       "role": "dns_bypass",
       "tier": "passthrough",
       "participates_in_consensus": false,
-      "allowed_hosts": ["github.com", "raw.githubusercontent.com", "cdn.jsdelivr.net"],
       "max_bytes": 1000000,
-      "max_rules": 10000
+      "max_rules": 10000,
+      "local_file": "BlockDNS.list"
+    },
+    {
+      "id": "meta_ads",
+      "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-ads-all.yaml",
+      "role": "advertising",
+      "tier": "trusted",
+      "participates_in_consensus": true,
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "cdn.jsdelivr.net"
+      ],
+      "max_bytes": 2000000,
+      "max_rules": 30000,
+      "format": "mihomo-domain"
+    },
+    {
+      "id": "anti_ad",
+      "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-domains.txt",
+      "role": "advertising",
+      "tier": "supplement",
+      "participates_in_consensus": true,
+      "allowed_hosts": [
+        "raw.githubusercontent.com",
+        "cdn.jsdelivr.net"
+      ],
+      "max_bytes": 8500000,
+      "max_rules": 250000,
+      "format": "domains"
     }
   ]
 }

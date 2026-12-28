@@ -1,20 +1,119 @@
 {
-  "policy_version": 8,
+  "policy_version": 13,
   "qx_policy": "Advertising",
-  "profile_limits": {
-    "clash_full": {
-      "target": 12000,
-      "max": 20000
-    },
-    "qx_universal": {
-      "target": 10000,
-      "max": 20000
-    },
-    "qx_compact": {
-      "target": 2000,
-      "max": 5000
-    }
+  "platform_aliases": {
+    "163.com": ["126.net", "netease.com", "163yun.com"],
+    "amazon.com": ["amazon.co.jp", "amazon.co.uk", "amazon.in", "amazon.de"],
+    "baidu.com": ["baidu.cn", "bdstatic.com", "baidubce.com", "bcebos.com"],
+    "bilibili.com": ["bilivideo.com", "hdslb.com", "biliapi.com"],
+    "douyin.com": ["snssdk.com", "byteimg.com", "zijieapi.com", "bytedance.com"],
+    "google.com": ["google.cn", "gstatic.com", "googlevideo.com", "android.com"],
+    "iqiyi.com": ["qiyi.com", "iqiyipic.com"],
+    "jd.com": ["360buyimg.com"],
+    "kuaishou.com": ["ksapisrv.com", "gifshow.com"],
+    "meituan.com": ["dianping.com", "sankuai.com"],
+    "mi.com": ["xiaomi.com", "miui.com", "xiaomi.net"],
+    "microsoft.com": ["msn.com", "bing.com", "windows.com", "live.com"],
+    "qq.com": ["gtimg.cn", "gtimg.com", "qpic.cn", "tencent.com", "tencentmusic.com", "wechat.com"],
+    "sina.com.cn": ["sina.cn", "sinaimg.cn"],
+    "sogou.com": ["sogoucdn.com"],
+    "taobao.com": ["tmall.com", "alicdn.com", "alimama.com", "alibaba.com"],
+    "tiktok.com": ["tiktokv.com", "tiktokcdn.com"],
+    "toutiao.com": ["snssdk.com", "zijieapi.com"],
+    "weibo.com": ["weibo.cn"],
+    "xiaohongshu.com": ["xhscdn.com"],
+    "youku.com": ["ykimg.com"],
+    "youtube.com": ["ytimg.com", "youtu.be"]
   },
+  "protected_labels": [
+    "login", "auth", "oauth", "sso", "passport", "accounts", "account", "pay", "payments",
+    "payment", "checkout", "wallet", "bank", "banking", "captcha", "recaptcha", "push",
+    "mpush", "pushservice", "notify", "notification", "otp", "verify", "security", "antifraud"
+  ],
+  "ad_network_domains": [
+    "247realmedia.com", "2mdn-cn.net", "2mdn.net", "2o7.net", "51.la",
+    "51yes.com", "99click.com", "aaxads.com", "ad-delivery.net", "ad-srv.net",
+    "ad.doubleclick.net", "adbkwai.com", "adchina.com", "adclickmedia.com", "adclicks.io",
+    "adclickservice.com", "adclickstats.net", "adcloud.jp", "adcloud.net", "adexchange.io",
+    "adexchangecloud.com", "adexchangedirect.com", "adexchangegate.com", "adexchangemachine.com", "adexchangeprediction.com",
+    "adexchangetracker.com", "adfeedstrk.com", "adform.net", "adfox.ru", "adinplay.com",
+    "adition.com", "adjust.io", "adjust.net.in", "adjust.world", "adkwai.com",
+    "admantx.com", "admarket.mobi", "admarketplace.net", "admaster.com.cn", "admedia.com",
+    "admedia.io", "admob-cn.com", "adnetworkme.com", "adnetworkperformance.com", "adnxs.co",
+    "adnxs.net", "adnxs1.com", "adnxsid.com", "adpush.cn", "adpushup.com",
+    "adquality.ch", "adroll.com", "ads-pixiv.net", "ads-twitter.com", "ads.mob.com",
+    "ads.yahoo.com", "adsafeprotected.com", "adsame.com", "adscale.de", "adsdk.com",
+    "adsense.com", "adsensecustomsearchads.com", "adsenseformobileapps.com", "adserve.com", "adserve.ph",
+    "adserve.work", "adserved.net", "adserverplus.com", "adserverpub.com", "adservingfactory.com",
+    "adservinginternational.com", "adslot.com", "adsrv.me", "adsrv.us", "adsrv4k.com",
+    "adsrvr.org", "adsrvx.com", "adstatic.com", "adsupply.com", "adsupplyssl.com",
+    "adtag.cc", "adtags.mobi", "adtarget.me", "adtarget.tech", "adtech.de",
+    "adtechjp.com", "adtechus.com", "adtelligent.com", "adtrackers.net", "adtrafficquality.google",
+    "adtrue.com", "adukwai.com", "adv-adserver.com", "advertise.com", "advertising.com",
+    "advertising.yahoo.com", "advertising365.com", "advertserve.com", "adview.cn", "adwords.com",
+    "adxadserv.com", "adxadtracker.com", "adxprtz.com", "app-ads-services.com", "app-analytics-services.com",
+    "app-measurement-cn.com", "applvn.com", "apxadtracking.net", "atadserver.com", "beizi.biz",
+    "bidr.io", "bidswitch.net", "bigmobileads.com", "bluekai.com", "brightadnetwork.com",
+    "buysellads.com", "buysellads.net", "buzzadexchange.com", "buzzadnetwork.com", "byteadverts.com",
+    "carbonads.com", "carbonads.net", "casalemedia.com", "chartbeat.com", "chartbeat.net",
+    "clarity.ms", "clearadnetwork.com", "clicktracks.com", "cnzz.com", "contextweb.com",
+    "cpmstar.com", "cpvadvertise.com", "crashlytics.com", "crazyegg.com", "csjplatform.com",
+    "ctobsnssdk.com", "demdex.net", "doubleclick-cn.net", "doubleclick.cn", "doubleclick.com",
+    "doubleclick.ne.jp", "doubleclickbygoogle.com", "doubleclicks.me", "eacdn.com", "everestads.net",
+    "everesttech.net", "exoclick.com", "exosrv.com", "facebookads.com", "firebaseanalytics.com",
+    "flurry.com", "flurry.net", "gdtimg.com", "giocdn.com", "globaladmedia.com",
+    "google-analytics-cn.com", "googleadapis.com", "googleads-cn.com", "googleads.com", "googleadservices-cn.com",
+    "googleadservices.com", "googleadsserving.cn", "googleanalytics.com", "googleoptimize-cn.com", "googleoptimize.com",
+    "googlesyndication-cn.com", "googletagmanager-cn.com", "googletagservices-cn.com", "googletagservices.com", "googlevads-cn.com",
+    "growingio.cn", "gumgum.com", "gzads.com", "hilltopads.net", "hotjar.com",
+    "hotjar.io", "imrworldwide.com", "in-appadvertising.com", "indexww.com", "infolinks.com",
+    "inner-active.mobi", "innovid.com", "ipinyou.com", "ipinyou.com.cn", "iresearch.cn",
+    "irs01.com", "juicyads.com", "jwpltx.com", "kissmetrics.com", "ladsp.com",
+    "lijit.com", "liveadexchanger.com", "liveadserver.net", "madserving.com", "martiniadnetwork.com",
+    "mathtag.com", "mediaadserver.org", "mediav.com", "mfadsrvr.com", "mgid.com",
+    "microad.co.jp", "microad.jp", "microsoftads.com", "moatads.com", "mobileadspopup.com",
+    "mopub.com", "mouseflow.com", "multiadserv.com", "mynativeads.com", "nanoadexchange.com",
+    "native-adserver.com", "nativeads.com", "nativeadsfeed.com", "ogury.co", "ogury.com",
+    "omniture.com", "online-adnetwork.com", "openadserving.com", "openxadexchange.com", "openxcdn.net",
+    "openxenterprise.com", "openxmarket.asia", "optaim.com", "pangle.cn", "pangolin-dsp-toutiao-b.com",
+    "pangolin-dsp-toutiao.com", "pangolin-hl.snssdk.com", "pangolin-lf.snssdk.com", "pangolin-lq.snssdk.com", "pangolin-sdk-toutiao-b.com",
+    "pangolin-sdk-toutiao.com", "pangolin-sdk-toutiao1.com", "pangolin.snssdk.com", "panplayable-toutiao-b.com", "panplayable-toutiao.com",
+    "performanceadexchange.com", "pglstatp-sdk-toutiao.com", "pglstatp-snssdk-toutiao.com", "pglstatp-toutiao-b.com", "pglstatp-toutiao.com",
+    "popads.net", "popcash.net", "predictivadnetwork.com", "propellerads.com", "publisheradnetwork.com",
+    "pubmatic.co.jp", "quantserve.com", "reachmax.cn", "revcontent.com", "rlcdn.com",
+    "scorecardresearch.com", "serving-sys.com", "sharethrough.com", "simpli.fi", "smaato.com",
+    "smartadserver.com", "smartclip.net", "sonobi.com", "spotxchange.com", "statcounter.com",
+    "tapad.com", "tapjoy.cn", "teads.tv", "triplelift.com", "umtrack.com",
+    "yandexadexchange.net", "yieldlab.net", "yieldmo.com", "zeotap.com", "zhugeio.com"
+  ],
+  "sdk_endpoints": [
+    "email-sailthru.branch.io", "analytics.adjust.com", "api.growingio.com", "api.talkingdata.com", "apihk.growingio.com", "crashapi.growingio.com",
+    "jic.talkingdata.com", "t.appsflyer.com", "t.growingio.com", "tags.growingio.com", "websdk.appsflyer.com",
+    "wgo.mmstat.com"
+  ],
+  "web_ad_labels": [
+    "adserver", "adservers", "adnetwork", "adexchange", "adservice", "adservices",
+    "adtech", "admedia", "adserving", "adclick", "adclicks", "adtrack", "adtracking",
+    "adsystem", "adroll", "adsdk", "adpush", "adsrv", "adnet", "adform", "admob",
+    "adnxs", "admaster", "adwords", "adslot", "adstat", "adcdn", "adimg", "adtarget",
+    "adlog", "admanager", "adapi", "adscdn", "adsense", "advertising", "advertisement",
+    "adverts", "doubleclick", "googleads", "adbanner", "adserv", "adrotator", "adproxy"
+  ],
+  "common_endpoint_patterns": [
+    "^(?:adbox|adsfile|adsfilebssdlbig|adfilter|adpm|adsgroup|adshmct|adshmmsg|adslvfile|adslvseed|adsolution|adsqqclick|adsrich|adstextview|adver|adsyndication|adashx4yt|adashxgc|adplace|adfetch|adpush|adstream|adcreative|adexchange|adsrv|admanager|adserv|adcgi|admarket|advideo|bannerads|adtag|adrequest|adtracker|adreport|adtraffic|adstore|adsmart|adsense|advertiser|adxlog)[0-9]*$",
+    "^(?:clkservice|impservice|impservicetest|mistat|agstat|analy|btrace|bugly|mdevstat|kgmobilestat|kgmobilestatbak|mobilelog|exceptionlog|pingjs|qbreport|sax|dcads|tmead|tmeadbak|tmeadcomm|mqqad|mqqadr|jrad|jrclick|jzt|mvads|nads|nadvideo|rads|rmads|pimlog|hmma|hm|afp|adm|afd|nsclickvideo|sclick|sestat|fclick|imgstat|cbjslog|clicklog|clickstat|statlog|pageview|imptrack|clklog|applogios|slog|rlog|vortex-win|vortex-win-sandbox|telemetryproxy|traceupload)[0-9]*(?:-test)?$",
+    "^(?:h-adashx|m-adash|yt-adv|mail-ads|yk-ssp|gecko-pangle-lf|p-log|log-upload-os|log-upload|baiduad|adsdk|ads-api|ads-img|ads-video|ads-marketing|feedads|app-ad|ads-data|video-ads|mobile-ad|nativeads|native-ads|mobile-ads|adsdkapi|app-ads|adserver|adsserver|adstats|adsdkconfig|adxapi|adcreative|adtracking|adconfig|advertisements|trackers|sanalytics|sstats|smetrics|analytics-api|tracking-api|trackingpixel|logstat|logs|logger|count|statreport|clickstream|pixeltrack|trackersdk)[0-9]*$",
+
+    "^(?:ad[sx]?|adv|adverts?|advertisement|advertising|adservice|adserving|adserver|adstat|adshow|adview|adinfo)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:adlog|adimg|adclick|adtrack|adping|adcdn|adpush|adnet|adpos|adproxy|adunion|adsclick)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:adsview|adsmind|adashx?|adashbc|adsh|adfile|adscdn|adslv|mobads|mobileads|iads?|iadsdk)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:pagead|partnerad|pgdt|gdt|cpro|nsclick|eclick|p4p|ssp|dsp|rtb|adsense)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:adwords|admob|stats?|statistics?|statis|smetrics|sanalytics|click|clicks|impressions?|track|tracker)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:tracking|analytics|telemetry|metrics|beacon|pixel|pingback|tongji|mta|mtj|trace|mtrace)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:ubt|xlog|tblog|log-upload|logreport|logstat|logserver|datareport|applog|eventlog|collect|collector)[0-9]*(?:[-_][a-z0-9-]+)?$",
+    "^(?:monitoring|analyticsengine|utm|pv|lstat|counter|staticsdk|logcollect|crashlytics|pglstatp|pangolin|adanalytics)[0-9]*(?:[-_][a-z0-9-]+)?$"
+  ],
+  "rule_limits": {"target": 1800, "soft_max": 2200, "max": 2500},
   "random_domain_policy": {
     "hex_label_min_length": 12,
     "numeric_label_min_length": 12,
@@ -22,6 +121,21 @@
     "mixed_label_min_digit_ratio": 0.5
   },
   "domain_exclusions": [
+    "adsapi.snapchat.com", "adv.ccb.com", "braze.com",
+    "ad.10010.com", "ad.12306.cn", "omtrdc.net", "jpush.html5.qq.com", "xmpush.xiaomi.com", "tracking.miui.com",
+    "app.adjust.com",
+    "app.appsflyer.com",
+    "appsflyersdk.com",
+    "msg.umeng.com",
+    "msg.umengcloud.com",
+    "errlog.umeng.com",
+    "sycm.mmstat.com",
+    "log.mmstat.com",
+    "googletraveladservices.com",
+    "koodomobile.ca",
+    "koodomobile.com",
+    "push.qq.com",
+    "mpush.qq.com",
     "getui.com",
     "getui.net",
     "igexin.com",
@@ -87,8 +201,8 @@
     "recaptcha.net"
   ],
   "keyword_root_patterns": [
-    "^ad(?:form|marv(?:el)?|master|sage|sens(?:or)?|service|smogo|srvmedia|serving|system|words)$",
-    "^(?:applovin|domob|dtscout|histats|mathtag|omniture|openx|supersonicads|pangolin-sdk-toutiao|pglstatp-toutiao|guanggao)$"
+    "^ad(?:marv(?:el)?|master|sage|sens(?:or)?|service|smogo|srvmedia|serving)$",
+    "^(?:applovin|domob|dtscout|histats|mathtag|omniture|supersonicads|pangolin-sdk-toutiao|pglstatp-toutiao|guanggao)$"
   ],
   "keyword_denylist": [
     "api",
@@ -131,16 +245,56 @@
   ],
   "domain_evidence_catalog": [
     {
+      "id": "exact-ad-youku-com",
+      "value": "ad.youku.com",
+      "match": "exact",
+      "category": "ad_network",
+      "note": "公开过滤表中的广告主机，仅精确匹配。",
+      "evidence": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "provider": "third_party",
+      "product": "ad.youku.com",
+      "priority": 800
+    },
+    {
+      "id": "exact-ads-roku-com",
+      "value": "ads.roku.com",
+      "match": "exact",
+      "category": "ad_network",
+      "note": "公开过滤表中的广告主机，仅精确匹配。",
+      "evidence": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "provider": "third_party",
+      "product": "ads.roku.com",
+      "priority": 800
+    },
+    {
+      "id": "exact-ads-samsung-com",
+      "value": "ads.samsung.com",
+      "match": "exact",
+      "category": "ad_network",
+      "note": "公开过滤表中的广告主机，仅精确匹配。",
+      "evidence": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "provider": "third_party",
+      "product": "ads.samsung.com",
+      "priority": 800
+    },
+    {
+      "id": "exact-openx-com",
+      "value": "openx.com",
+      "match": "exact",
+      "category": "ad_network",
+      "note": "公开过滤表中的广告主机，仅精确匹配。",
+      "evidence": "https://adguardteam.github.io/AdGuardSDNSFilter/Filters/filter.txt",
+      "provider": "third_party",
+      "product": "openx.com",
+      "priority": 800
+    },
+    {
       "id": "sdk-pangle",
       "value": "pangle.io",
       "match": "suffix",
       "category": "ad_network",
       "note": "穿山甲广告网络。",
       "evidence": "https://www.pangleglobal.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-pangle",
       "priority": 800
@@ -152,10 +306,6 @@
       "category": "ad_network",
       "note": "阿里妈妈 TANX 广告平台。",
       "evidence": "https://www.alibabacloud.com/help/zh/edge-security-acceleration/esa/user-guide/tanx",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-tanx",
       "priority": 800
@@ -167,10 +317,6 @@
       "category": "ad_network",
       "note": "阿里妈妈广告平台。",
       "evidence": "https://www.alimama.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-alimama",
       "priority": 800
@@ -182,10 +328,6 @@
       "category": "ad_network",
       "note": "Sigmob 移动广告平台。",
       "evidence": "https://www.sigmob.cn/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-sigmob",
       "priority": 800
@@ -197,10 +339,6 @@
       "category": "ad_network",
       "note": "Mintegral 广告平台。",
       "evidence": "https://www.mintegral.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-mintegral",
       "priority": 800
@@ -212,10 +350,6 @@
       "category": "ad_network",
       "note": "MBridge 广告平台。",
       "evidence": "https://www.mbridge.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-mbridge",
       "priority": 800
@@ -227,10 +361,6 @@
       "category": "ad_network",
       "note": "AppLovin 广告平台。",
       "evidence": "https://www.applovin.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-applovin",
       "priority": 800
@@ -242,10 +372,6 @@
       "category": "ad_network",
       "note": "Unity Ads 服务端点。",
       "evidence": "https://unity.com/products/grow/ads",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-unityads",
       "priority": 800
@@ -257,10 +383,6 @@
       "category": "ad_network",
       "note": "AdColony 广告平台。",
       "evidence": "https://www.adcolony.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-adcolony",
       "priority": 800
@@ -272,10 +394,6 @@
       "category": "ad_network",
       "note": "ironSource 广告平台。",
       "evidence": "https://www.is.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-ironsrc",
       "priority": 800
@@ -287,10 +405,6 @@
       "category": "ad_network",
       "note": "Vungle 广告平台。",
       "evidence": "https://vungle.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-vungle",
       "priority": 800
@@ -302,10 +416,6 @@
       "category": "ad_network",
       "note": "InMobi 广告平台。",
       "evidence": "https://www.inmobi.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-inmobi",
       "priority": 800
@@ -317,10 +427,6 @@
       "category": "ad_network",
       "note": "Google AdMob 广告平台。",
       "evidence": "https://admob.google.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-admob",
       "priority": 800
@@ -332,10 +438,6 @@
       "category": "ad_network",
       "note": "Google DoubleClick 广告平台。",
       "evidence": "https://marketingplatform.google.com/about/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "third_party",
       "product": "sdk-doubleclick",
       "priority": 800
@@ -347,10 +449,6 @@
       "category": "ad_network",
       "note": "Google 广告投放域。",
       "evidence": "https://support.google.com/admanager/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "third_party",
       "product": "sdk-googlesyndication",
       "priority": 800
@@ -362,11 +460,6 @@
       "category": "analytics_sdk",
       "note": "Google Analytics 分析服务。",
       "evidence": "https://analytics.google.com/",
-      "platforms": [
-        "web",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "google",
       "product": "google-analytics",
       "priority": 800
@@ -378,11 +471,6 @@
       "category": "analytics_sdk",
       "note": "Google Tag Manager 代码管理器。",
       "evidence": "https://tagmanager.google.com/",
-      "platforms": [
-        "web",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "google",
       "product": "googletagmanager",
       "priority": 800
@@ -394,11 +482,6 @@
       "category": "analytics_sdk",
       "note": "Google Firebase App Measurement 移动分析端点。",
       "evidence": "https://firebase.google.com/docs/analytics",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "google",
       "product": "firebase-analytics",
       "priority": 800
@@ -410,10 +493,6 @@
       "category": "analytics_sdk",
       "note": "Twilio Segment 客户数据平台 (CDP)。",
       "evidence": "https://segment.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "segment",
       "product": "segment",
       "priority": 800
@@ -425,10 +504,6 @@
       "category": "analytics_sdk",
       "note": "Twilio Segment 客户数据平台 (CDP)。",
       "evidence": "https://segment.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "segment",
       "product": "segment",
       "priority": 800
@@ -440,10 +515,6 @@
       "category": "analytics_sdk",
       "note": "Mixpanel 用户行为分析服务。",
       "evidence": "https://mixpanel.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "mixpanel",
       "product": "mixpanel",
       "priority": 800
@@ -455,10 +526,6 @@
       "category": "analytics_sdk",
       "note": "Amplitude 数字产品分析平台。",
       "evidence": "https://amplitude.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "amplitude",
       "product": "amplitude",
       "priority": 800
@@ -470,11 +537,6 @@
       "category": "attribution_sdk",
       "note": "Kochava 移动归因与分析平台。",
       "evidence": "https://www.kochava.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "kochava",
       "product": "kochava",
       "priority": 800
@@ -486,11 +548,6 @@
       "category": "attribution_sdk",
       "note": "Singular 移动归因与营销分析平台。",
       "evidence": "https://www.singular.net/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "singular",
       "product": "singular",
       "priority": 800
@@ -502,10 +559,6 @@
       "category": "ad_network",
       "note": "Criteo 商业重定向广告平台。",
       "evidence": "https://www.criteo.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "criteo",
       "product": "criteo",
       "priority": 800
@@ -517,10 +570,6 @@
       "category": "ad_network",
       "note": "Criteo 广告分发网络端点。",
       "evidence": "https://www.criteo.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "criteo",
       "product": "criteo",
       "priority": 800
@@ -532,10 +581,6 @@
       "category": "ad_network",
       "note": "Taboola 原生推荐广告平台。",
       "evidence": "https://www.taboola.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "taboola",
       "product": "taboola",
       "priority": 800
@@ -547,10 +592,6 @@
       "category": "ad_network",
       "note": "Taboola 广告投放与内容分发域名。",
       "evidence": "https://www.taboola.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "taboola",
       "product": "taboola",
       "priority": 800
@@ -562,10 +603,6 @@
       "category": "ad_network",
       "note": "Outbrain 网页信息流与原生广告网络。",
       "evidence": "https://www.outbrain.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "outbrain",
       "product": "outbrain",
       "priority": 800
@@ -577,11 +614,6 @@
       "category": "ad_network",
       "note": "Chartboost 手机游戏变现与广告平台。",
       "evidence": "https://www.chartboost.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "chartboost",
       "product": "chartboost",
       "priority": 800
@@ -593,11 +625,6 @@
       "category": "ad_network",
       "note": "Tapjoy 移动激励广告平台。",
       "evidence": "https://www.tapjoy.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "tapjoy",
       "product": "tapjoy",
       "priority": 800
@@ -609,11 +636,6 @@
       "category": "ad_network",
       "note": "Fyber (Digital Turbine) 移动广告聚合平台。",
       "evidence": "https://www.digitalturbine.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "fyber",
       "product": "fyber",
       "priority": 800
@@ -625,10 +647,6 @@
       "category": "ad_network",
       "note": "Smaato 全球全渠道广告技术平台。",
       "evidence": "https://www.smaato.com/",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "smaato",
       "product": "smaato",
       "priority": 800
@@ -640,10 +658,6 @@
       "category": "ad_network",
       "note": "PubMatic 数字广告供应链平台。",
       "evidence": "https://pubmatic.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "pubmatic",
       "product": "pubmatic",
       "priority": 800
@@ -655,10 +669,6 @@
       "category": "ad_network",
       "note": "Rubicon Project (Magnite) 全球独立广告交易平台。",
       "evidence": "https://www.magnite.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "rubicon",
       "product": "rubicon",
       "priority": 800
@@ -670,10 +680,6 @@
       "category": "ad_network",
       "note": "OpenX 广告交易市场服务。",
       "evidence": "https://www.openx.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "openx",
       "product": "openx",
       "priority": 800
@@ -685,10 +691,6 @@
       "category": "ad_network",
       "note": "Amazon 广告系统端点。",
       "evidence": "https://advertising.amazon.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "amazon",
       "product": "amazon-ads",
       "priority": 800
@@ -700,10 +702,6 @@
       "category": "ad_network",
       "note": "Microsoft Xandr (AppNexus / adnxs) 广告平台。",
       "evidence": "https://about.ads.microsoft.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "microsoft",
       "product": "xandr-adnxs",
       "priority": 800
@@ -715,10 +713,6 @@
       "category": "ad_network",
       "note": "Microsoft 广告分发网络。",
       "evidence": "https://about.ads.microsoft.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "microsoft",
       "product": "msads",
       "priority": 800
@@ -730,10 +724,6 @@
       "category": "ad_network",
       "note": "Microsoft Bing 广告服务。",
       "evidence": "https://about.ads.microsoft.com/",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "microsoft",
       "product": "bingads",
       "priority": 800
@@ -745,11 +735,6 @@
       "category": "ad_network",
       "note": "Apple iAd 广告端点。",
       "evidence": "https://searchads.apple.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "apple",
       "product": "iad",
       "priority": 800
@@ -761,11 +746,6 @@
       "category": "ad_network",
       "note": "Apple iAd SDK 服务接口。",
       "evidence": "https://searchads.apple.com/",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "apple",
       "product": "iad",
       "priority": 800
@@ -777,11 +757,6 @@
       "category": "ad_network",
       "note": "Apple Search Ads 归因接口。",
       "evidence": "https://developer.apple.com/documentation/adservices",
-      "platforms": [
-        "mobile",
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "apple",
       "product": "search-ads",
       "priority": 800
@@ -793,10 +768,6 @@
       "category": "analytics_sdk",
       "note": "友盟移动统计服务。",
       "evidence": "https://www.umeng.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-umeng",
       "priority": 800
@@ -808,10 +779,6 @@
       "category": "analytics_sdk",
       "note": "神策数据服务。",
       "evidence": "https://www.sensorsdata.cn/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-sensorsdata",
       "priority": 800
@@ -823,10 +790,6 @@
       "category": "analytics_sdk",
       "note": "TalkingData 服务。",
       "evidence": "https://www.talkingdata.com/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "sdk-talkingdata",
       "priority": 800
@@ -838,10 +801,6 @@
       "category": "marketing_push",
       "note": "极光推送服务。",
       "evidence": "https://www.jiguang.cn/",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": false,
       "provider": "third_party",
       "product": "sdk-jpush",
       "priority": 800
@@ -853,10 +812,6 @@
       "category": "dns_bypass",
       "note": "微信 HTTPDNS 端点。",
       "evidence": "人工审核：现有上游规则",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "third_party",
       "product": "endpoint-aedns-weixin",
       "priority": 800
@@ -868,10 +823,6 @@
       "category": "ad_delivery",
       "note": "tencent/gdt 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "gdt",
       "priority": 900
@@ -883,10 +834,6 @@
       "category": "ad_delivery",
       "note": "tencent/gdt 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "gdt",
       "priority": 900
@@ -898,10 +845,6 @@
       "category": "ad_delivery",
       "note": "tencent/gdt 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "gdt",
       "priority": 900
@@ -913,10 +856,6 @@
       "category": "ad_delivery",
       "note": "tencent/gdt 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "gdt",
       "priority": 900
@@ -928,10 +867,6 @@
       "category": "telemetry",
       "note": "tencent/telemetry 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "shared"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "telemetry",
       "priority": 900
@@ -943,10 +878,6 @@
       "category": "telemetry",
       "note": "tencent/telemetry 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "telemetry",
       "priority": 900
@@ -958,10 +889,6 @@
       "category": "telemetry",
       "note": "tencent/telemetry 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "telemetry",
       "priority": 900
@@ -973,10 +900,6 @@
       "category": "telemetry",
       "note": "tencent/telemetry 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "telemetry",
       "priority": 900
@@ -988,10 +911,6 @@
       "category": "telemetry",
       "note": "tencent/telemetry 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "tencent",
       "product": "telemetry",
       "priority": 900
@@ -1003,10 +922,6 @@
       "category": "ad_delivery",
       "note": "alibaba/alimama 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "alimama",
       "priority": 900
@@ -1018,10 +933,6 @@
       "category": "ad_tracking",
       "note": "alibaba/taobao 上游已收录的具体 ad_tracking endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "taobao",
       "priority": 900
@@ -1033,10 +944,6 @@
       "category": "ad_tracking",
       "note": "alibaba/taobao 上游已收录的具体 ad_tracking endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "taobao",
       "priority": 900
@@ -1048,10 +955,6 @@
       "category": "ad_delivery",
       "note": "alibaba/taobao 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "taobao",
       "priority": 900
@@ -1063,10 +966,6 @@
       "category": "ad_delivery",
       "note": "alibaba/taobao 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "taobao",
       "priority": 900
@@ -1078,10 +977,6 @@
       "category": "telemetry",
       "note": "alibaba/alipay 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "alibaba",
       "product": "alipay",
       "priority": 900
@@ -1093,10 +988,6 @@
       "category": "ad_delivery",
       "note": "bytedance/toutiao 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bytedance",
       "product": "toutiao",
       "priority": 900
@@ -1108,10 +999,6 @@
       "category": "tracking",
       "note": "bytedance/toutiao 上游已收录的具体 tracking endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bytedance",
       "product": "toutiao",
       "priority": 900
@@ -1123,10 +1010,6 @@
       "category": "telemetry",
       "note": "bytedance/snssdk 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bytedance",
       "product": "snssdk",
       "priority": 900
@@ -1138,10 +1021,6 @@
       "category": "telemetry",
       "note": "bytedance/snssdk 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bytedance",
       "product": "snssdk",
       "priority": 900
@@ -1153,10 +1032,6 @@
       "category": "telemetry",
       "note": "bytedance/snssdk 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bytedance",
       "product": "snssdk",
       "priority": 900
@@ -1168,10 +1043,6 @@
       "category": "ad_delivery",
       "note": "baidu/union 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "baidu",
       "product": "union",
       "priority": 900
@@ -1183,10 +1054,6 @@
       "category": "ad_delivery",
       "note": "baidu/union 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "baidu",
       "product": "union",
       "priority": 900
@@ -1198,10 +1065,6 @@
       "category": "ad_delivery",
       "note": "baidu/union 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "baidu",
       "product": "union",
       "priority": 900
@@ -1213,10 +1076,6 @@
       "category": "ad_delivery",
       "note": "baidu/union 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "baidu",
       "product": "union",
       "priority": 900
@@ -1228,10 +1087,6 @@
       "category": "telemetry",
       "note": "baidu/mobads 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "baidu",
       "product": "mobads",
       "priority": 900
@@ -1243,10 +1098,6 @@
       "category": "telemetry",
       "note": "baidu/analytics 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "baidu",
       "product": "analytics",
       "priority": 900
@@ -1258,10 +1109,6 @@
       "category": "telemetry",
       "note": "baidu/analytics 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "baidu",
       "product": "analytics",
       "priority": 900
@@ -1273,10 +1120,6 @@
       "category": "tracking",
       "note": "bilibili/bilibili 上游已收录的具体 tracking endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bilibili",
       "product": "bilibili",
       "priority": 900
@@ -1288,10 +1131,6 @@
       "category": "ad_delivery",
       "note": "bilibili/bilibili 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "bilibili",
       "product": "bilibili",
       "priority": 900
@@ -1303,10 +1142,6 @@
       "category": "telemetry",
       "note": "xiaohongshu/xiaohongshu 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "xiaohongshu",
       "product": "xiaohongshu",
       "priority": 900
@@ -1318,10 +1153,6 @@
       "category": "ad_delivery",
       "note": "xiaohongshu/xiaohongshu 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "xiaohongshu",
       "product": "xiaohongshu",
       "priority": 900
@@ -1333,10 +1164,6 @@
       "category": "telemetry",
       "note": "kuaishou/kuaishou 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "kuaishou",
       "product": "kuaishou",
       "priority": 900
@@ -1348,10 +1175,6 @@
       "category": "telemetry",
       "note": "kuaishou/kuaishou 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "kuaishou",
       "product": "kuaishou",
       "priority": 900
@@ -1363,10 +1186,6 @@
       "category": "ad_delivery",
       "note": "youku/youku 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "youku",
       "product": "youku",
       "priority": 900
@@ -1378,10 +1197,6 @@
       "category": "ad_delivery",
       "note": "youku/youku 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "youku",
       "product": "youku",
       "priority": 900
@@ -1393,10 +1208,6 @@
       "category": "ad_delivery",
       "note": "youku/youku 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "youku",
       "product": "youku",
       "priority": 900
@@ -1408,10 +1219,6 @@
       "category": "ad_delivery",
       "note": "iqiyi/iqiyi 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "iqiyi",
       "product": "iqiyi",
       "priority": 900
@@ -1423,10 +1230,6 @@
       "category": "tracking",
       "note": "iqiyi/iqiyi 上游已收录的具体 tracking endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "iqiyi",
       "product": "iqiyi",
       "priority": 900
@@ -1438,10 +1241,6 @@
       "category": "telemetry",
       "note": "netease/netease 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "netease",
       "product": "netease",
       "priority": 900
@@ -1453,10 +1252,6 @@
       "category": "telemetry",
       "note": "netease/netease 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "netease",
       "product": "netease",
       "priority": 900
@@ -1468,10 +1263,6 @@
       "category": "telemetry",
       "note": "meituan/meituan 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "meituan",
       "product": "meituan",
       "priority": 900
@@ -1483,10 +1274,6 @@
       "category": "telemetry",
       "note": "meituan/meituan 上游已收录的具体 telemetry endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "mobile"
-      ],
-      "lite_enabled": true,
       "provider": "meituan",
       "product": "meituan",
       "priority": 900
@@ -1498,10 +1285,6 @@
       "category": "ad_delivery",
       "note": "jd/jd 上游已收录的具体 ad_delivery endpoint。",
       "evidence": "reviewed_source_rule: privacy/adlite preview",
-      "platforms": [
-        "web"
-      ],
-      "lite_enabled": false,
       "provider": "jd",
       "product": "jd",
       "priority": 900
@@ -1516,6 +1299,7 @@
     "block_new_root_suffix": true
   },
   "web_label_categories": [
+    "mobads",
     "ad",
     "ads",
     "adserver",
@@ -1575,11 +1359,6 @@
     "^(?:analytics?|metrics?)(?:[-_]?(?:api|sdk|server|service|log|event))?$",
     "^(?:pixel|beacon)(?:[-_]?(?:api|sdk|server|service|log|event))?$"
   ],
-  "compact_label_patterns": [
-    "^(?:tracker|tracking)(?:[-_]?(?:api|sdk|server|service|pixel|log|stat|event))?$",
-    "^(?:analytics?|metrics?)(?:[-_]?(?:api|sdk|server|service|log|event))?$",
-    "^(?:pixel|beacon)(?:[-_]?(?:api|sdk|server|service|log|event))?$"
-  ],
   "label_pattern_exclusions": [
     "adobe",
     "adidas",
@@ -1589,10 +1368,6 @@
     "trackingservice"
   ],
   "tier3_policy": {
-    "enabled_profiles": [
-      "clash_full",
-      "qx_universal"
-    ],
     "label_vocabulary": [
       "ad",
       "ads",
@@ -1625,29 +1400,6 @@
       "apm",
       "mta"
     ],
-    "owner_platforms": {
-      "qq.com": "mobile",
-      "tencent.com": "mobile",
-      "taobao.com": "mobile",
-      "alimama.com": "mobile",
-      "alibaba.com": "web",
-      "snssdk.com": "mobile",
-      "toutiao.com": "mobile",
-      "dftoutiao.com": "mobile",
-      "baidu.com": "web",
-      "baidu.cn": "mobile",
-      "bilibili.com": "mobile",
-      "weibo.com": "web",
-      "xiaohongshu.com": "mobile",
-      "kuaishou.com": "mobile",
-      "ksapisrv.com": "mobile",
-      "youku.com": "web",
-      "iqiyi.com": "web",
-      "netease.com": "web",
-      "163.com": "web",
-      "meituan.com": "mobile",
-      "jd.com": "web"
-    },
     "excluded_labels": [
       "api",
       "auth",

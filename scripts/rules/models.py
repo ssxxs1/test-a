@@ -30,6 +30,8 @@ class SourceRecord:
     consensus_sources: list[str] = field(default_factory=list)
     decisions: dict[str, str] = field(default_factory=dict)
     covered_by: str | None = None
+    score: int | None = None
+    rank: int | None = None
 
 
 @dataclass(frozen=True)
@@ -42,6 +44,10 @@ class SourceConfig:
     allowed_hosts: tuple[str, ...]
     max_bytes: int
     max_rules: int
+    frozen_sha256: str = ""
+    format: str = "classic"
+    consensus_group: str = ""
+    local_file: str = ""
 
 
 @dataclass

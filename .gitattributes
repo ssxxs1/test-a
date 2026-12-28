@@ -1,0 +1,2 @@
+# The raw SHA-256 is part of the reviewed source identity.
+scripts/frozen/*.list -text

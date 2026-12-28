@@ -183,3 +183,7 @@ cython_debug/
 *.sqlite
 *.sql
 .claude/
+/preview-dist/
+/rules-build-*/
+/.rules-backup-*/
+/local-samples/

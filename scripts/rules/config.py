@@ -2,11 +2,14 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 from .models import SourceConfig
+from .normalize import normalize_domain
+from .rankings import load_snapshot, rank_map
 
 
 class ConfigurationError(ValueError):
@@ -70,20 +73,36 @@ def load_config(root: Path) -> AppConfig:
     _positive_int(source_data, "sources_version")
     if not isinstance(policy.get("qx_policy"), str) or not policy["qx_policy"]:
         raise ConfigurationError("qx_policy is required")
-    limits = policy.get("profile_limits")
-    expected_profiles = {"clash_full", "qx_universal", "qx_compact"}
-    if not isinstance(limits, dict) or set(limits) != expected_profiles:
-        raise ConfigurationError("profile_limits must define clash_full/qx_universal/qx_compact")
-    for name, limit in limits.items():
-        if not isinstance(limit, dict) or not isinstance(limit.get("target"), int) or not isinstance(limit.get("max"), int) or limit["target"] <= 0 or limit["max"] <= 0 or limit["target"] > limit["max"]:
-            raise ConfigurationError(f"profile_limits.{name} requires positive target <= max")
+    limits = policy.get("rule_limits")
+    if not isinstance(limits, dict) or not (
+        _positive_int(limits, "target") <= _positive_int(limits, "soft_max") <= _positive_int(limits, "max") <= 2500
+    ):
+        raise ConfigurationError("Expected target <= soft_max <= max <= 2500")
+    aliases = policy.get("platform_aliases")
+    if not isinstance(aliases, dict) or not all(
+        isinstance(domains, list) and all(isinstance(v, str) and normalize_domain(v)[1] == v
+                                          for v in [main, *domains])
+        for main, domains in aliases.items()
+    ):
+        raise ConfigurationError("Platform aliases must be registrable domains")
+    snapshot = load_snapshot(scripts / "rankings.json")
+    policy["ranks"] = rank_map(snapshot, aliases)
     random_policy = policy.get("random_domain_policy")
     if not isinstance(random_policy, dict) or any(not isinstance(value, (int, float)) or value <= 0 for value in random_policy.values()):
         raise ConfigurationError("random_domain_policy must contain positive thresholds")
-    for key in ("web_label_categories", "mobile_sdk_labels", "label_pattern_exclusions"):
+    for key in ("web_label_categories", "mobile_sdk_labels", "label_pattern_exclusions", "web_ad_labels", "protected_labels"):
         values = policy.get(key)
         if not isinstance(values, list) or not all(isinstance(value, str) and value for value in values):
             raise ConfigurationError(f"{key} must be a string list")
+    for key in ("ad_network_domains", "sdk_endpoints"):
+        values = policy.get(key)
+        if not isinstance(values, list) or not values or not all(isinstance(v, str) for v in values):
+            raise ConfigurationError(f"{key} requires a list of domains")
+        normalized = [normalize_domain(v) for v in values]
+        if len(set(values)) != len(values) or any(
+            host != v or not root for v, (host, root, _) in zip(values, normalized)
+        ):
+            raise ConfigurationError(f"{key} requires unique, normalized domains")
     domain_exclusions = policy.get("domain_exclusions", [])
     if not isinstance(domain_exclusions, list) or not all(
         isinstance(value, str) and value.strip().strip(".") and not any(ch in value for ch in "/* \t\r\n")
@@ -91,8 +110,7 @@ def load_config(root: Path) -> AppConfig:
     ):
         raise ConfigurationError("domain_exclusions must be a list of valid domain strings without slashes or wildcards")
     try:
-        import re
-        for key in ("web_label_patterns", "compact_label_patterns"):
+        for key in ("web_label_patterns", "common_endpoint_patterns"):
             values = policy.get(key)
             if not isinstance(values, list) or not values or not all(isinstance(value, str) and value for value in values):
                 raise ConfigurationError(f"{key} must be a non-empty regex list")
@@ -109,11 +127,6 @@ def load_config(root: Path) -> AppConfig:
     seen_ids: set[str] = set()
     for item in policy.get("domain_evidence_catalog", []):
         _validate_policy_item(item, True)
-        platforms = item.get("platforms")
-        if not isinstance(platforms, list) or not platforms or not set(platforms) <= {"web", "mobile", "shared"}:
-            raise ConfigurationError("Catalog items require platforms from web/mobile/shared")
-        if not isinstance(item.get("lite_enabled"), bool):
-            raise ConfigurationError("Catalog items require lite_enabled boolean")
         for key in ("provider", "product"):
             if not isinstance(item.get(key), str) or not item[key]:
                 raise ConfigurationError(f"Catalog items require {key}")
@@ -141,21 +154,43 @@ def load_config(root: Path) -> AppConfig:
     if not isinstance(raw_sources, list) or not raw_sources:
         raise ConfigurationError("sources must be a non-empty list")
     for item in raw_sources:
-        required = ("id", "url", "role", "tier", "allowed_hosts", "max_bytes", "max_rules")
+        required = ("id", "role", "tier", "max_bytes", "max_rules")
         if not isinstance(item, dict) or any(key not in item for key in required):
             raise ConfigurationError("Each source has missing fields")
-        if item["id"] in source_ids or not isinstance(item["id"], str):
+        local = item.get("local_file", "")
+        if "local_file" in item:
+            if (local != "BlockDNS.list" or item["id"] != "BlockDNS" or item["role"] != "dns_bypass"
+                    or any(k in item for k in ("url", "allowed_hosts", "frozen_sha256"))):
+                raise ConfigurationError("BlockDNS requires a local file only")
+        elif item["role"] == "dns_bypass" or item["id"] == "BlockDNS":
+            raise ConfigurationError("Remote BlockDNS is disabled")
+        if not isinstance(item["id"], str) or item["id"] in source_ids:
             raise ConfigurationError(f"Duplicate/invalid source ID {item.get('id')}")
-        if not isinstance(item["url"], str) or not item["url"].startswith("https://"):
+        if not local and (not isinstance(item.get("url"), str) or not item["url"].startswith("https://")):
             raise ConfigurationError(f"Source {item['id']} must use HTTPS")
-        if not isinstance(item["allowed_hosts"], list) or not all(isinstance(host, str) and host for host in item["allowed_hosts"]):
+        if not local and (not isinstance(item.get("allowed_hosts"), list) or not all(isinstance(host, str) and host for host in item["allowed_hosts"])):
             raise ConfigurationError(f"Source {item['id']} has invalid allowed_hosts")
         if not isinstance(item.get("participates_in_consensus"), bool):
             raise ConfigurationError(f"Source {item['id']} needs participates_in_consensus")
         if not isinstance(item["max_bytes"], int) or item["max_bytes"] <= 0 or not isinstance(item["max_rules"], int) or item["max_rules"] <= 0:
             raise ConfigurationError(f"Source {item['id']} has invalid limits")
+        digest = item.get("frozen_sha256", "")
+        fmt = item.get("format", "classic")
+        group = item.get("consensus_group", item["id"])
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", item["id"]) or not isinstance(group, str) or not group:
+            raise ConfigurationError("Invalid source id or consensus group")
+        if "frozen_sha256" in item and (not isinstance(digest, str) or not re.fullmatch("[a-f0-9]{64}", digest)):
+            raise ConfigurationError("Invalid frozen_sha256")
+        if fmt not in ("classic", "mihomo-domain", "domains"):
+            raise ConfigurationError("Unknown source format")
         source_ids.add(item["id"])
-        sources.append(SourceConfig(item["id"], item["url"], item["role"], item["tier"], item["participates_in_consensus"], tuple(item["allowed_hosts"]), item["max_bytes"], item["max_rules"]))
+        sources.append(SourceConfig(
+            item["id"], item.get("url", ""), item["role"], item["tier"],
+            item["participates_in_consensus"], tuple(item.get("allowed_hosts", [])),
+            item["max_bytes"], item["max_rules"], digest, fmt, group, local,
+        ))
+    if "BlockDNS" not in source_ids:
+        raise ConfigurationError("Missing required local BlockDNS")
     return AppConfig(policy, tuple(sources), file_sha256(policy_path), file_sha256(sources_path))
 
 

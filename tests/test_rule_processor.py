@@ -11,18 +11,20 @@ from rules.pipeline import build_profiles
 
 
 POLICY = {
-    "profile_limits": {"clash_full": {"target": 12, "max": 20}, "qx_universal": {"target": 10, "max": 20}, "qx_compact": {"target": 2, "max": 5}},
+    "rule_limits": {"target": 10, "soft_max": 12, "max": 20},
+    "ranks": dict.fromkeys(("example.com", "alpha.com", "beta.com", "gamma.com", "delta.com",
+                            "z-long-corp-name.com", "a.com", "multi-source-domain.com",
+                            "single-source-domain.com", "other.com"), 100),
     "random_domain_policy": {"hex_label_min_length": 12, "numeric_label_min_length": 12, "mixed_label_min_length": 18, "mixed_label_min_digit_ratio": 0.5},
     "web_label_categories": ["ads", "tracker", "analytics", "pixel"],
     "web_label_patterns": [r"^ad(?:s)?(?:[0-9]+|[-_]?(?:server|service))?$", r"^tracker(?:[-_]?sdk)?$"],
-    "compact_label_patterns": [r"^tracker(?:[-_]?sdk)?$"],
     "label_pattern_exclusions": ["adobe", "adidas"],
     "mobile_sdk_labels": ["pangle", "appsflyer"],
-    "tier3_policy": {"enabled_profiles": ["clash_full", "qx_universal"], "label_vocabulary": ["ad", "ads"], "owner_platforms": {"example.com": "web"}, "excluded_labels": ["api"]},
+    "tier3_policy": {"label_vocabulary": ["ad", "ads"], "excluded_labels": ["api"]},
     "domain_evidence_catalog": [
-        {"id": "web", "value": "webads.example", "match": "suffix", "platforms": ["web"], "lite_enabled": False, "provider": "test", "product": "web", "priority": 1},
-        {"id": "mobile", "value": "pangle.io", "match": "suffix", "platforms": ["mobile"], "lite_enabled": True, "provider": "test", "product": "mobile", "priority": 1},
-        {"id": "shared", "value": "shared.example", "match": "suffix", "platforms": ["shared"], "lite_enabled": True, "provider": "test", "product": "shared", "priority": 1},
+        {"id": "web", "value": "webads.example", "match": "suffix", "provider": "test", "product": "web", "priority": 1},
+        {"id": "mobile", "value": "pangle.io", "match": "suffix", "provider": "test", "product": "mobile", "priority": 1},
+        {"id": "shared", "value": "shared.example", "match": "suffix", "provider": "test", "product": "shared", "priority": 1},
     ],
 }
 
@@ -43,14 +45,14 @@ class ProductProfileTests(unittest.TestCase):
         profiles, _ = build_profiles([result("privacy", "tracking", [host])], POLICY)
         self.assertNotIn(Rule("HOST-SUFFIX", "adobe.com"), profiles["clash_full"])
 
-    def test_platform_routing_and_non_subset(self):
+    def test_qx_includes_web_mobile_and_shared(self):
         web = Rule("HOST", "api.webads.example")
         mobile = Rule("HOST", "api.pangle.io")
         shared = Rule("HOST", "api.shared.example")
         profiles, _ = build_profiles([result("privacy", "tracking", [web, mobile, shared])], POLICY)
-        self.assertIn(web, profiles["clash_full"]); self.assertIn(web, profiles["qx_universal"]); self.assertNotIn(web, profiles["qx_compact"])
-        self.assertIn(mobile, profiles["clash_full"]); self.assertNotIn(mobile, profiles["qx_universal"]); self.assertIn(mobile, profiles["qx_compact"])
-        self.assertIn(shared, profiles["qx_universal"]); self.assertIn(shared, profiles["qx_compact"])
+        self.assertEqual(set(profiles), {"clash_full", "qx_universal"})
+        self.assertTrue({web, mobile, shared} <= set(profiles["qx_universal"]))
+        self.assertTrue(set(profiles["qx_universal"]) <= set(profiles["clash_full"]))
 
     def test_exact_label_not_substring(self):
         good = Rule("HOST", "adserver.example.com")
@@ -72,11 +74,10 @@ class ProductProfileTests(unittest.TestCase):
 
     def test_elimination_of_lexicographical_bias(self):
         # r_z starts with z but has consensus (2 sources); r_a starts with a but only 1 source
-        r_a = Rule("HOST-SUFFIX", "adserver-a.example.com")
-        r_z = Rule("HOST-SUFFIX", "adserver-z.example.com")
-        # Set target=1, max=5 for clash profile to force truncation
-        custom_policy = dict(POLICY)
-        custom_policy["profile_limits"] = {"clash_full": {"target": 1, "max": 5}, "qx_universal": {"target": 10, "max": 20}, "qx_compact": {"target": 2, "max": 5}}
+        r_a = Rule("HOST-SUFFIX", "adserver.a.example.com")
+        r_z = Rule("HOST-SUFFIX", "adserver.z.example.com")
+        custom_policy = dict(POLICY, domain_evidence_catalog=[])
+        custom_policy["rule_limits"] = {"target": 1, "soft_max": 1, "max": 5}
         res1 = result("privacy", "tracking", [r_a, r_z], consensus=True)
         res2 = result("adlite", "advertising", [r_z], consensus=True)
         profiles, _ = build_profiles([res1, res2], custom_policy)
@@ -94,10 +95,9 @@ class ProductProfileTests(unittest.TestCase):
         self.assertNotIn(kw_denied, profiles["clash_full"])
 
     def test_catalog_seed_injection(self):
-        # Catalog has pangle.io (lite_enabled=True, platforms=["mobile"]).
         # If upstream does not provide pangle.io at all, it should be seeded as a seed rule!
         profiles, _ = build_profiles([result("privacy", "tracking", [])], POLICY)
-        self.assertIn(Rule("HOST-SUFFIX", "pangle.io"), profiles["qx_compact"])
+        self.assertIn(Rule("HOST-SUFFIX", "pangle.io"), profiles["qx_universal"])
         self.assertIn(Rule("HOST-SUFFIX", "pangle.io"), profiles["clash_full"])
 
     def test_domain_exclusions_bypass(self):
@@ -182,23 +182,19 @@ class ProductProfileTests(unittest.TestCase):
         custom_policy = dict(POLICY)
         custom_policy["domain_evidence_catalog"] = []
         # target=2, max=5. Buffer allows 2 + max(1, int(2*0.15)) = 3 rules.
-        custom_policy["profile_limits"] = {
-            "clash_full": {"target": 10, "max": 20},
-            "qx_universal": {"target": 10, "max": 20},
-            "qx_compact": {"target": 2, "max": 5}
-        }
+        custom_policy["rule_limits"] = {"target": 2, "soft_max": 3, "max": 5}
         res = result("privacy", "tracking", [r1, r2, r3, r_low])
         profiles, decisions = build_profiles([res], custom_policy)
-        compact = profiles["qx_compact"]
+        universal = profiles["qx_universal"]
         # r1, r2, r3 share the same bracket and must ALL be smoothly admitted (count=3 <= soft_cap 3)
-        self.assertIn(r1, compact)
-        self.assertIn(r2, compact)
-        self.assertIn(r3, compact)
+        self.assertIn(r1, universal)
+        self.assertIn(r2, universal)
+        self.assertIn(r3, universal)
         # r_low is in a lower bracket and target was reached, so it must NOT be admitted
-        self.assertNotIn(r_low, compact)
+        self.assertNotIn(r_low, universal)
 
-    def test_mobile_sdk_priority_in_compact(self):
-        # In QX compact, mobile SDK rule has higher evidence grade than generic tracker/metric
+    def test_mobile_sdk_priority_in_universal(self):
+        # In QX universal, mobile SDK rule has higher evidence grade than generic tracker/metric
         # Even if mobile SDK rule has longer domain name or later alphabetical letter
         r_sdk = Rule("HOST-SUFFIX", "sensorsdata.z-long-corp-name.com")
         r_generic = Rule("HOST-SUFFIX", "tracker.a.com")
@@ -206,27 +202,22 @@ class ProductProfileTests(unittest.TestCase):
         custom_policy = dict(POLICY)
         custom_policy["domain_evidence_catalog"] = []
         custom_policy["mobile_sdk_labels"] = ["sensorsdata"]
-        custom_policy["profile_limits"] = {
-            "clash_full": {"target": 10, "max": 20},
-            "qx_universal": {"target": 10, "max": 20},
-            "qx_compact": {"target": 1, "max": 2}
-        }
+        custom_policy["rule_limits"] = {"target": 1, "soft_max": 1, "max": 2}
         res = result("privacy", "tracking", [r_sdk, r_generic])
         profiles, decisions = build_profiles([res], custom_policy)
-        compact = profiles["qx_compact"]
-        # r_sdk has mobile_sdk evidence grade (51) > tracker (41), so with target=1, r_sdk MUST be admitted
-        self.assertIn(r_sdk, compact)
-        self.assertNotIn(r_generic, compact)
+        universal = profiles["qx_universal"]
+        self.assertIn(r_sdk, universal)
+        self.assertNotIn(r_generic, universal)
 
-    def test_ip_cidr_trusted_source_channel(self):
-        """IP-CIDR from advertising source must pass through."""
+    def test_ip_cidr_only_from_local_dns(self):
+        """Only the dedicated DNS source may supply networks."""
         r_ip = Rule("IP-CIDR", "1.2.3.4/32")
         r_ip6 = Rule("IP6-CIDR", "2001:db8::/32")
         custom_policy = dict(POLICY)
         custom_policy["domain_evidence_catalog"] = []
         profiles, decisions = build_profiles([result("adlite", "advertising", [r_ip, r_ip6])], custom_policy)
-        self.assertIn(r_ip, profiles["clash_full"])
-        self.assertIn(r_ip6, profiles["clash_full"])
+        self.assertNotIn(r_ip, profiles["clash_full"])
+        self.assertNotIn(r_ip6, profiles["clash_full"])
 
     def test_keyword_root_pattern_admission(self):
         """Plain ad-root keyword matching keyword_root_patterns must be admitted to Tier 1."""
@@ -245,16 +236,12 @@ class ProductProfileTests(unittest.TestCase):
         r_single = Rule("HOST-SUFFIX", "tracker.single-source-domain.com")
         custom_policy = dict(POLICY)
         custom_policy["domain_evidence_catalog"] = []
-        custom_policy["profile_limits"] = {
-            "clash_full": {"target": 1, "max": 2},
-            "qx_universal": {"target": 1, "max": 2},
-            "qx_compact": {"target": 1, "max": 2}
-        }
+        custom_policy["rule_limits"] = {"target": 1, "soft_max": 1, "max": 2}
         res1 = result("source1", "advertising", [r_multi, r_single])
-        res2 = result("source2", "tracking", [Rule("HOST", "ad.multi-source-domain.com")])
+        res2 = result("source2", "tracking", [Rule("HOST", "other.multi-source-domain.com")])
         profiles, _ = build_profiles([res1, res2], custom_policy)
-        self.assertIn(r_multi, profiles["qx_compact"])
-        self.assertNotIn(r_single, profiles["qx_compact"])
+        self.assertIn(r_multi, profiles["qx_universal"])
+        self.assertNotIn(r_single, profiles["qx_universal"])
 
     def test_processor_identity_covers_rules_directory(self):
         from process_rules import processor_identity
@@ -286,7 +273,7 @@ class ProductProfileTests(unittest.TestCase):
         custom_policy = dict(POLICY)
         custom_policy["domain_exclusions"] = ["jpush.cn", "jpush.io"]
         profiles, decisions = build_profiles([result("adlite", "advertising", [r_jpush, r_sis])], custom_policy)
-        for name in ("clash_full", "qx_universal", "qx_compact"):
+        for name in ("clash_full", "qx_universal"):
             self.assertNotIn(r_jpush, profiles[name])
             self.assertNotIn(r_sis, profiles[name])
 
@@ -319,18 +306,14 @@ class ProductProfileTests(unittest.TestCase):
         r_other = Rule("HOST-SUFFIX", "tracker.other.com")
         custom_policy = dict(POLICY)
         custom_policy["domain_evidence_catalog"] = []
-        custom_policy["profile_limits"] = {
-            "clash_full": {"target": 10, "max": 20},
-            "qx_universal": {"target": 10, "max": 20},
-            "qx_compact": {"target": 2, "max": 2},
-        }
+        custom_policy["rule_limits"] = {"target": 2, "soft_max": 2, "max": 2}
         res1 = result("privacy", "tracking", [r_sub, r_parent, r_other], consensus=True)
         res2 = result("adlite", "advertising", [r_sub], consensus=True)
         profiles, _ = build_profiles([res1, res2], custom_policy)
-        compact = profiles["qx_compact"]
-        self.assertIn(r_parent, compact)
-        self.assertIn(r_other, compact)
-        self.assertNotIn(r_sub, compact)
+        universal = profiles["qx_universal"]
+        self.assertIn(r_parent, universal)
+        self.assertIn(r_other, universal)
+        self.assertNotIn(r_sub, universal)
 
 
 if __name__ == "__main__": unittest.main()
