@@ -1,13 +1,13 @@
 {
   "baseline_exists": true,
-  "built_at": "2026-12-28T11:41:38.455237+00:00",
+  "built_at": "2027-01-01T05:07:23.740816+00:00",
   "files": {
-    "Clash_Unified.yaml": "c95e10061ba79f6a026071cd2c3331d23e6fd02eab65844067ada44939421739",
-    "QX_Universal.list": "aa3befcd001a0dbece7af31a8ed521ac3bbe573c7a31d6f984618cb9d77dff3e",
-    "Rule_Report.md": "570d99a76d7097514c314d512fc90e080b36fa79dc82bb0bb01492e08298f58b",
-    "rankings.json": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
-    "rule_baseline.json": "07c2c3f07e1ee72f7c0db46d9cc0d12a5bc09505cfffae7f904a6bc83a797d38",
-    "rule_decisions.jsonl": "bcab215e9920d47d47346bc173139c93b8a4314f42b53aa1ccf5ec09d778c126"
+    "Clash_Unified.yaml": "8c1cb24ba78ce63848423f0b953dcdf041c46ee576c61cfd41c3405ff9387fd0",
+    "QX_Universal.list": "c4a1358d9e9a096c1292e4517c3dbecee9522b67be121da0ba3878d8e7bd6a9e",
+    "Rule_Report.md": "18cb1452b6e6cd833dbb298516bec2a1ab3133bc7ebf0e518189e1fe6ae7e72b",
+    "rankings.json": "834c303d9cff3f253ce8bea85a34d60031703528e98526d31d7de89ae601e046",
+    "rule_baseline.json": "9ccd25d7c377ae35360acdab781ce32e2b40d145ebb14e41449701345143e3a8",
+    "rule_decisions.jsonl": "39016b71c88b2c746665690750feecb06b6ee8c64b28a921f94ce6b24cc39165"
   },
   "identity": {
     "dependency_identity": "5ebf270993b4ce173f0d0ef429d51cdc732951cc438f697f1428f5e6cb60e6e1",
@@ -15,19 +15,19 @@
     "policy_version": 13,
     "processor_hash": "98f7b4fb8914644180903929dbd497d663eb6bff342b26c4aaf986b42d4d735b",
     "processor_version": 12,
-    "ranking_hash": "708f588de296bfc9f7975d72c8807e662da9af786492450ba014d9fbdb4e5eef",
+    "ranking_hash": "834c303d9cff3f253ce8bea85a34d60031703528e98526d31d7de89ae601e046",
     "source_canonical_hashes": {
       "BlockDNS": "1b8ab6e4d4fa867761d5ebdf793bb21659c2ef3c25c6b46d1f4edb0c31dd7373",
       "adlite": "6331dfe05ef2b38a014872038a62fe5ac265ea46f7e1436f3956965f5c6db66e",
-      "anti_ad": "c687d57c468d96a684a5c4600c60cdac25685e64141a243f630e6a21630eb532",
-      "meta_ads": "19f43474ff9794257b1c34f888ad661017ffc7a04d85fa7144cdd11a4274953b",
+      "anti_ad": "86ea252ea62f3f195090be7409fbf7431476a940d07bb4e8ec1e8e363954715f",
+      "meta_ads": "09c6ced47d2dadeb0ef8115a744ba6429484058f77cdb9d9029d4e42ec75d4f0",
       "privacy": "f8d1fd3c8007cfa4e31a06ae01d2cb407d463f2aba85e10de173dcb7f86009c5"
     },
     "source_raw_hashes": {
       "BlockDNS": "8bd626c0485f52275b32f09bffa944e6702308df978c4d4f740c6e60acbdce79",
       "adlite": "566865dfe8f72c1145567c05d0a72ab8111443f4cddc9a8d636e7cfa756b8e10",
-      "anti_ad": "c764cb0984894d531165bc108599c705de2df9957a169c0127671ac03d88e3bf",
-      "meta_ads": "0dc2d051f030295cb2fcd6c4b7f62285285b82888d103e8cbd9a3caa0cd1b93b",
+      "anti_ad": "f860de18d206a66ecd6c7f7459e1197c4a404f3b6ab2323268bea12c475cb8e2",
+      "meta_ads": "ffbd4cdb10a0708d63f410ab9d6d5a08a75f328a149b88091ecbb6a18c9e1baf",
       "privacy": "2791fc2b3c4cf242caaa3e27f0393ea908aa82baa0b54b62c0ed2f4ec2d68198"
     },
     "sources_hash": "6c4dde5cc1b0d32d3c45e838d647e6e88ec19b2fbd56627cd44647eea0f09ca1",

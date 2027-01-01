@@ -1,11 +1,11 @@
 # NAME: Clash_Unified
-# DOMAIN: 971
+# DOMAIN: 972
 # DOMAIN-SUFFIX: 843
 # DOMAIN-KEYWORD: 15
 # IP-CIDR: 28
 # GEOIP: 0
 # UNSUPPORTED-USER-AGENT: 0
-# TOTAL: 1857
+# TOTAL: 1858
 payload:
   - DOMAIN,0127.adsame.com
   - DOMAIN,114study.adsame.com
@@ -36,7 +36,6 @@ payload:
   - DOMAIN,ad.maoyan.com
   - DOMAIN,ad.mox.tv
   - DOMAIN,ad.ozone.ru
-  - DOMAIN,ad.partner.gifshow.com
   - DOMAIN,ad.qn.img-space.com
   - DOMAIN,ad.quwin.cn
   - DOMAIN,ad.turn.com
@@ -329,6 +328,7 @@ payload:
   - DOMAIN,analytics.greensender.pl
   - DOMAIN,analytics.jiuzhilan.com
   - DOMAIN,analytics.loop-cloud.de
+  - DOMAIN,analytics.map.qq.com
   - DOMAIN,analytics.mercadolibre.com
   - DOMAIN,analytics.msnbc.msn.com
   - DOMAIN,analytics.nike.com
@@ -348,6 +348,7 @@ payload:
   - DOMAIN,analytics.techweb.com.cn
   - DOMAIN,analytics.turn.com
   - DOMAIN,analytics.tv189.cn
+  - DOMAIN,analytics.us.tiktok.com
   - DOMAIN,analytics.vk.ru
   - DOMAIN,analytics.wildberries.ru
   - DOMAIN,analytics.woozooo.com
@@ -420,7 +421,6 @@ payload:
   - DOMAIN,click.union.vip.com
   - DOMAIN,click.uol.com.br
   - DOMAIN,click.yhd.com
-  - DOMAIN,click2.email.ticketmaster.com
   - DOMAIN,clicklog.moviebox.baofeng.net
   - DOMAIN,clicks.beap.bc.yahoo.com
   - DOMAIN,clkservice.union.youdao.com
@@ -507,6 +507,7 @@ payload:
   - DOMAIN,gecko-pangle-lf.snssdk.com
   - DOMAIN,globaladmedia.com
   - DOMAIN,googleads.github.io
+  - DOMAIN,growingio.cn
   - DOMAIN,gumgum.com
   - DOMAIN,h-adashx.ut.amap.com
   - DOMAIN,headlines.sharethrough.com
@@ -619,15 +620,16 @@ payload:
   - DOMAIN,metrics.ikea.com
   - DOMAIN,metrics.ionos.de
   - DOMAIN,metrics.judgemathistv.warnerbros.com
+  - DOMAIN,metrics.liverpool.com.mx
   - DOMAIN,metrics.lowes.com
   - DOMAIN,metrics.makemytrip.com
+  - DOMAIN,metrics.marksandspencer.com
   - DOMAIN,metrics.marriott.com
   - DOMAIN,metrics.mzstatic.com
   - DOMAIN,metrics.n-tv.de
   - DOMAIN,metrics.nationalgeographic.com
   - DOMAIN,metrics.nintendo.com
   - DOMAIN,metrics.nu.nl
-  - DOMAIN,metrics.oreilly.com
   - DOMAIN,metrics.pandora.com
   - DOMAIN,metrics.people.com
   - DOMAIN,metrics.peoplescourt.warnerbros.com
@@ -636,7 +638,6 @@ payload:
   - DOMAIN,metrics.target.com
   - DOMAIN,metrics.ted.com
   - DOMAIN,metrics.telegraph.co.uk
-  - DOMAIN,metrics.ticketmaster.com
   - DOMAIN,metrics.time.com
   - DOMAIN,metrics.trendyol.com
   - DOMAIN,metrics.tyrashow.warnerbros.com
@@ -693,7 +694,6 @@ payload:
   - DOMAIN,pv.anzhi.com
   - DOMAIN,pv.cheshi-img.com
   - DOMAIN,pv.enet.com.cn
-  - DOMAIN,pv.focus.cn
   - DOMAIN,pv.funshion.com
   - DOMAIN,pv.ldlwdsx.com
   - DOMAIN,pv.vipwm.cc
@@ -757,18 +757,18 @@ payload:
   - DOMAIN,smetrics.jcpenney.com
   - DOMAIN,smetrics.lowes.com
   - DOMAIN,smetrics.marketing.meethue.com
+  - DOMAIN,smetrics.marksandspencer.com
   - DOMAIN,smetrics.marriott.com
   - DOMAIN,smetrics.medallia.com
   - DOMAIN,smetrics.nintendo.com
+  - DOMAIN,smetrics.npr.org
   - DOMAIN,smetrics.onetrust.com
-  - DOMAIN,smetrics.oreilly.com
   - DOMAIN,smetrics.pandora.com
   - DOMAIN,smetrics.people.com
   - DOMAIN,smetrics.sky.com
   - DOMAIN,smetrics.t-mobile.com
   - DOMAIN,smetrics.target.com
   - DOMAIN,smetrics.telegraph.co.uk
-  - DOMAIN,smetrics.ticketmaster.com
   - DOMAIN,smetrics.time.com
   - DOMAIN,smetrics.trellix.com
   - DOMAIN,smetrics.trendyol.com
@@ -966,6 +966,7 @@ payload:
   - DOMAIN,wmlog.meituan.com
   - DOMAIN,www.adsame.com
   - DOMAIN,www.brightadnetwork.com
+  - DOMAIN,www.growingio.cn
   - DOMAIN,www.umeng.com
   - DOMAIN,xcar.adsame.com
   - DOMAIN,xinhuanet.adsame.com
@@ -1151,8 +1152,10 @@ payload:
   - DOMAIN-SUFFIX,ads-api-o.api.leiniao.com
   - DOMAIN-SUFFIX,ads-api-t.my7v.com
   - DOMAIN-SUFFIX,ads-api.duolingo.com
+  - DOMAIN-SUFFIX,ads-api.tiktok.com
   - DOMAIN-SUFFIX,ads-o.res.leiniao.com
   - DOMAIN-SUFFIX,ads-pixiv.net
+  - DOMAIN-SUFFIX,ads-sg.tiktok.com
   - DOMAIN-SUFFIX,ads-twitter.com
   - DOMAIN-SUFFIX,ads-union.jd.com
   - DOMAIN-SUFFIX,ads-uo.api.leiniao.com
@@ -1175,6 +1178,7 @@ payload:
   - DOMAIN-SUFFIX,ads.service.kugou.com
   - DOMAIN-SUFFIX,ads.sina.com
   - DOMAIN-SUFFIX,ads.sohu.com
+  - DOMAIN-SUFFIX,ads.tiktok.com
   - DOMAIN-SUFFIX,ads.twitter.com
   - DOMAIN-SUFFIX,ads.uc.cn
   - DOMAIN-SUFFIX,ads.union.jd.com
@@ -1374,7 +1378,6 @@ payload:
   - DOMAIN-SUFFIX,clkservice.youdao.com
   - DOMAIN-SUFFIX,clkservice2.dict.youdao.com
   - DOMAIN-SUFFIX,cm.ad.bilibili.com
-  - DOMAIN-SUFFIX,cm.ad.gifshow.com
   - DOMAIN-SUFFIX,cm.track.biligame.bilibili.com
   - DOMAIN-SUFFIX,cnlogs.umeng.com
   - DOMAIN-SUFFIX,cnzz.com
@@ -1465,7 +1468,6 @@ payload:
   - DOMAIN-SUFFIX,googletagservices-cn.com
   - DOMAIN-SUFFIX,googletagservices.com
   - DOMAIN-SUFFIX,googlevads-cn.com
-  - DOMAIN-SUFFIX,growingio.cn
   - DOMAIN-SUFFIX,gs.amplitude.com
   - DOMAIN-SUFFIX,gs.eu.amplitude.com
   - DOMAIN-SUFFIX,gzads.com
@@ -1636,6 +1638,7 @@ payload:
   - DOMAIN-SUFFIX,pubmatic.co.jp
   - DOMAIN-SUFFIX,pubmatic.com
   - DOMAIN-SUFFIX,pv.cheshi.com
+  - DOMAIN-SUFFIX,pv.focus.cn
   - DOMAIN-SUFFIX,pv.hd.sohu.com
   - DOMAIN-SUFFIX,pv.sogou.com
   - DOMAIN-SUFFIX,pv.sohu.com
@@ -1693,7 +1696,6 @@ payload:
   - DOMAIN-SUFFIX,smetrics.flex.amazon.in
   - DOMAIN-SUFFIX,smetrics.hbsp.harvard.edu
   - DOMAIN-SUFFIX,smetrics.mcafee.com
-  - DOMAIN-SUFFIX,smetrics.npr.org
   - DOMAIN-SUFFIX,smetrics.nvidia.com
   - DOMAIN-SUFFIX,smetrics.samsung.com
   - DOMAIN-SUFFIX,smetrics.smartcommerce.amazon.in
@@ -1796,7 +1798,6 @@ payload:
   - DOMAIN-SUFFIX,tracking.intl.miui.com
   - DOMAIN-SUFFIX,tracking.jotform.com
   - DOMAIN-SUFFIX,tracking.ladies.de
-  - DOMAIN-SUFFIX,tracking.lg.com
   - DOMAIN-SUFFIX,tracking.m.mercedes-benz.com.cn
   - DOMAIN-SUFFIX,tracking.mobile.de
   - DOMAIN-SUFFIX,tracking.online.wisc.edu

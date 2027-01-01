@@ -1,11 +1,11 @@
 # NAME: QX_Universal
-# HOST: 971
+# HOST: 972
 # HOST-SUFFIX: 843
 # HOST-KEYWORD: 15
 # IP-CIDR: 28
 # GEOIP: 0
 # USER-AGENT: 0
-# TOTAL: 1857
+# TOTAL: 1858
 HOST,0127.adsame.com,Advertising
 HOST,114study.adsame.com,Advertising
 HOST,247realmedia.com,Advertising
@@ -35,7 +35,6 @@ HOST,ad.linksynergy.com,Advertising
 HOST,ad.maoyan.com,Advertising
 HOST,ad.mox.tv,Advertising
 HOST,ad.ozone.ru,Advertising
-HOST,ad.partner.gifshow.com,Advertising
 HOST,ad.qn.img-space.com,Advertising
 HOST,ad.quwin.cn,Advertising
 HOST,ad.turn.com,Advertising
@@ -328,6 +327,7 @@ HOST,analytics.google.com,Advertising
 HOST,analytics.greensender.pl,Advertising
 HOST,analytics.jiuzhilan.com,Advertising
 HOST,analytics.loop-cloud.de,Advertising
+HOST,analytics.map.qq.com,Advertising
 HOST,analytics.mercadolibre.com,Advertising
 HOST,analytics.msnbc.msn.com,Advertising
 HOST,analytics.nike.com,Advertising
@@ -347,6 +347,7 @@ HOST,analytics.snidigital.com,Advertising
 HOST,analytics.techweb.com.cn,Advertising
 HOST,analytics.turn.com,Advertising
 HOST,analytics.tv189.cn,Advertising
+HOST,analytics.us.tiktok.com,Advertising
 HOST,analytics.vk.ru,Advertising
 HOST,analytics.wildberries.ru,Advertising
 HOST,analytics.woozooo.com,Advertising
@@ -419,7 +420,6 @@ HOST,click.tv.repubblica.it,Advertising
 HOST,click.union.vip.com,Advertising
 HOST,click.uol.com.br,Advertising
 HOST,click.yhd.com,Advertising
-HOST,click2.email.ticketmaster.com,Advertising
 HOST,clicklog.moviebox.baofeng.net,Advertising
 HOST,clicks.beap.bc.yahoo.com,Advertising
 HOST,clkservice.union.youdao.com,Advertising
@@ -506,6 +506,7 @@ HOST,galileotelemetry.tencent.com,Advertising
 HOST,gecko-pangle-lf.snssdk.com,Advertising
 HOST,globaladmedia.com,Advertising
 HOST,googleads.github.io,Advertising
+HOST,growingio.cn,Advertising
 HOST,gumgum.com,Advertising
 HOST,h-adashx.ut.amap.com,Advertising
 HOST,headlines.sharethrough.com,Advertising
@@ -618,15 +619,16 @@ HOST,metrics.hm.com,Advertising
 HOST,metrics.ikea.com,Advertising
 HOST,metrics.ionos.de,Advertising
 HOST,metrics.judgemathistv.warnerbros.com,Advertising
+HOST,metrics.liverpool.com.mx,Advertising
 HOST,metrics.lowes.com,Advertising
 HOST,metrics.makemytrip.com,Advertising
+HOST,metrics.marksandspencer.com,Advertising
 HOST,metrics.marriott.com,Advertising
 HOST,metrics.mzstatic.com,Advertising
 HOST,metrics.n-tv.de,Advertising
 HOST,metrics.nationalgeographic.com,Advertising
 HOST,metrics.nintendo.com,Advertising
 HOST,metrics.nu.nl,Advertising
-HOST,metrics.oreilly.com,Advertising
 HOST,metrics.pandora.com,Advertising
 HOST,metrics.people.com,Advertising
 HOST,metrics.peoplescourt.warnerbros.com,Advertising
@@ -635,7 +637,6 @@ HOST,metrics.t-mobile.com,Advertising
 HOST,metrics.target.com,Advertising
 HOST,metrics.ted.com,Advertising
 HOST,metrics.telegraph.co.uk,Advertising
-HOST,metrics.ticketmaster.com,Advertising
 HOST,metrics.time.com,Advertising
 HOST,metrics.trendyol.com,Advertising
 HOST,metrics.tyrashow.warnerbros.com,Advertising
@@ -692,7 +693,6 @@ HOST,publisheradnetwork.com,Advertising
 HOST,pv.anzhi.com,Advertising
 HOST,pv.cheshi-img.com,Advertising
 HOST,pv.enet.com.cn,Advertising
-HOST,pv.focus.cn,Advertising
 HOST,pv.funshion.com,Advertising
 HOST,pv.ldlwdsx.com,Advertising
 HOST,pv.vipwm.cc,Advertising
@@ -756,18 +756,18 @@ HOST,smetrics.ikea.com,Advertising
 HOST,smetrics.jcpenney.com,Advertising
 HOST,smetrics.lowes.com,Advertising
 HOST,smetrics.marketing.meethue.com,Advertising
+HOST,smetrics.marksandspencer.com,Advertising
 HOST,smetrics.marriott.com,Advertising
 HOST,smetrics.medallia.com,Advertising
 HOST,smetrics.nintendo.com,Advertising
+HOST,smetrics.npr.org,Advertising
 HOST,smetrics.onetrust.com,Advertising
-HOST,smetrics.oreilly.com,Advertising
 HOST,smetrics.pandora.com,Advertising
 HOST,smetrics.people.com,Advertising
 HOST,smetrics.sky.com,Advertising
 HOST,smetrics.t-mobile.com,Advertising
 HOST,smetrics.target.com,Advertising
 HOST,smetrics.telegraph.co.uk,Advertising
-HOST,smetrics.ticketmaster.com,Advertising
 HOST,smetrics.time.com,Advertising
 HOST,smetrics.trellix.com,Advertising
 HOST,smetrics.trendyol.com,Advertising
@@ -965,6 +965,7 @@ HOST,wlog.kuaishou.com,Advertising
 HOST,wmlog.meituan.com,Advertising
 HOST,www.adsame.com,Advertising
 HOST,www.brightadnetwork.com,Advertising
+HOST,www.growingio.cn,Advertising
 HOST,www.umeng.com,Advertising
 HOST,xcar.adsame.com,Advertising
 HOST,xinhuanet.adsame.com,Advertising
@@ -1150,8 +1151,10 @@ HOST-SUFFIX,adroll.com,Advertising
 HOST-SUFFIX,ads-api-o.api.leiniao.com,Advertising
 HOST-SUFFIX,ads-api-t.my7v.com,Advertising
 HOST-SUFFIX,ads-api.duolingo.com,Advertising
+HOST-SUFFIX,ads-api.tiktok.com,Advertising
 HOST-SUFFIX,ads-o.res.leiniao.com,Advertising
 HOST-SUFFIX,ads-pixiv.net,Advertising
+HOST-SUFFIX,ads-sg.tiktok.com,Advertising
 HOST-SUFFIX,ads-twitter.com,Advertising
 HOST-SUFFIX,ads-union.jd.com,Advertising
 HOST-SUFFIX,ads-uo.api.leiniao.com,Advertising
@@ -1174,6 +1177,7 @@ HOST-SUFFIX,ads.prd.ie.internal.unity3d.com,Advertising
 HOST-SUFFIX,ads.service.kugou.com,Advertising
 HOST-SUFFIX,ads.sina.com,Advertising
 HOST-SUFFIX,ads.sohu.com,Advertising
+HOST-SUFFIX,ads.tiktok.com,Advertising
 HOST-SUFFIX,ads.twitter.com,Advertising
 HOST-SUFFIX,ads.uc.cn,Advertising
 HOST-SUFFIX,ads.union.jd.com,Advertising
@@ -1373,7 +1377,6 @@ HOST-SUFFIX,clkservice.mail.youdao.com,Advertising
 HOST-SUFFIX,clkservice.youdao.com,Advertising
 HOST-SUFFIX,clkservice2.dict.youdao.com,Advertising
 HOST-SUFFIX,cm.ad.bilibili.com,Advertising
-HOST-SUFFIX,cm.ad.gifshow.com,Advertising
 HOST-SUFFIX,cm.track.biligame.bilibili.com,Advertising
 HOST-SUFFIX,cnlogs.umeng.com,Advertising
 HOST-SUFFIX,cnzz.com,Advertising
@@ -1464,7 +1467,6 @@ HOST-SUFFIX,googletagmanager.com,Advertising
 HOST-SUFFIX,googletagservices-cn.com,Advertising
 HOST-SUFFIX,googletagservices.com,Advertising
 HOST-SUFFIX,googlevads-cn.com,Advertising
-HOST-SUFFIX,growingio.cn,Advertising
 HOST-SUFFIX,gs.amplitude.com,Advertising
 HOST-SUFFIX,gs.eu.amplitude.com,Advertising
 HOST-SUFFIX,gzads.com,Advertising
@@ -1635,6 +1637,7 @@ HOST-SUFFIX,publish.ad.youth.cn,Advertising
 HOST-SUFFIX,pubmatic.co.jp,Advertising
 HOST-SUFFIX,pubmatic.com,Advertising
 HOST-SUFFIX,pv.cheshi.com,Advertising
+HOST-SUFFIX,pv.focus.cn,Advertising
 HOST-SUFFIX,pv.hd.sohu.com,Advertising
 HOST-SUFFIX,pv.sogou.com,Advertising
 HOST-SUFFIX,pv.sohu.com,Advertising
@@ -1692,7 +1695,6 @@ HOST-SUFFIX,smetrics.flex.amazon.com,Advertising
 HOST-SUFFIX,smetrics.flex.amazon.in,Advertising
 HOST-SUFFIX,smetrics.hbsp.harvard.edu,Advertising
 HOST-SUFFIX,smetrics.mcafee.com,Advertising
-HOST-SUFFIX,smetrics.npr.org,Advertising
 HOST-SUFFIX,smetrics.nvidia.com,Advertising
 HOST-SUFFIX,smetrics.samsung.com,Advertising
 HOST-SUFFIX,smetrics.smartcommerce.amazon.in,Advertising
@@ -1795,7 +1797,6 @@ HOST-SUFFIX,tracking.gartner.com,Advertising
 HOST-SUFFIX,tracking.intl.miui.com,Advertising
 HOST-SUFFIX,tracking.jotform.com,Advertising
 HOST-SUFFIX,tracking.ladies.de,Advertising
-HOST-SUFFIX,tracking.lg.com,Advertising
 HOST-SUFFIX,tracking.m.mercedes-benz.com.cn,Advertising
 HOST-SUFFIX,tracking.mobile.de,Advertising
 HOST-SUFFIX,tracking.online.wisc.edu,Advertising
